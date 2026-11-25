@@ -1,0 +1,8 @@
+{
+  "name": "sjr-baseline",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/sjr-baseline.js"
+  }
+}
