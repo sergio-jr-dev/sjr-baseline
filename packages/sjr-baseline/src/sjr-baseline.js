@@ -17,12 +17,20 @@ const BASELINE_STATUS = {
 
 class SjrBaseline extends HTMLElement {
   #connected = false;
+  #content;
   #controller = null;
-  #view = { name: '', status: 'Indica una funcionalidad' };
+  #view = { name: '', status: 'Indica una funcionalidad', statusCode: 'unknown', link: '' };
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' });
+    const shadowRoot = this.attachShadow({ mode: 'open' });
+
+    const $stylesheet = document.createElement('link');
+    $stylesheet.rel = 'stylesheet';
+    $stylesheet.href = new URL('./inline.css', import.meta.url).href;
+
+    this.#content = document.createElement('span');
+    shadowRoot.append($stylesheet, this.#content);
   }
 
   connectedCallback() {
@@ -75,9 +83,16 @@ class SjrBaseline extends HTMLElement {
         this.#view = { name: '', status: 'Funcionalidad desconocida' };
       } else {
         const baselineStatus = feature.baseline?.status;
+        const statusCode = Object.hasOwn(BASELINE_STATUS, baselineStatus)
+          ? baselineStatus
+          : 'unknown';
+        const baselineLink = `https://webstatus.dev/features/${encodeURIComponent(featureId)}`;
+
         this.#view = {
           name: feature.name,
-          status: BASELINE_STATUS[baselineStatus]?.title ?? BASELINE_STATUS.unknown.title,
+          status: BASELINE_STATUS[statusCode].title,
+          statusCode,
+          link: baselineLink,
         };
       }
     } catch (error) {
@@ -95,20 +110,39 @@ class SjrBaseline extends HTMLElement {
   }
 
   render() {
-    const $article = document.createElement('article');
+    const $link = document.createElement(this.#view.link ? 'a' : 'span');
+    $link.setAttribute('part', 'container');
+    $link.setAttribute('class', 'inline-card');
 
-    if (this.#view.name !== '') {
-      const $featureName = document.createElement('p');
-      $featureName.textContent = this.#view.name;
-      $article.append($featureName);
+    if (this.#view.link) {
+      $link.setAttribute('href', this.#view.link);
+      $link.setAttribute('target', '_blank');
+      $link.setAttribute('rel', 'noopener noreferrer');
+      $link.setAttribute('title', 'Ver detalle en webstatus.dev. Se abrirá en una pestaña nueva.');
+      $link.dataset.baselineStatus = this.#view.statusCode;
     }
 
-    const $featureStatus = document.createElement('p');
-    $featureStatus.setAttribute('part', 'status');
-    $featureStatus.textContent = this.#view.status;
-    $article.append($featureStatus);
+    const $dotStatus = document.createElement('span');
+    $link.append($dotStatus);
+    $dotStatus.setAttribute('part', 'indicator');
+    $dotStatus.setAttribute('class', 'indicator');
+    $dotStatus.setAttribute('aria-hidden', 'true');
 
-    this.shadowRoot.replaceChildren($article);
+    if (this.#view.name !== '') {
+      const $featureName = document.createElement('span');
+      $featureName.setAttribute('part', 'label');
+      $featureName.setAttribute('class', 'label');
+      $featureName.textContent = this.#view.name;
+      $link.append($featureName);
+    }
+
+    const $featureStatus = document.createElement('span');
+    $featureStatus.setAttribute('part', 'status');
+    $featureStatus.setAttribute('class', 'status');
+    $featureStatus.textContent = this.#view.status;
+    $link.append($featureStatus);
+
+    this.#content.replaceChildren($link);
   }
 }
 

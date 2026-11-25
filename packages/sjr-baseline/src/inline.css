@@ -1,0 +1,99 @@
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+
+  /* Baseline accents for the indicator states */
+  --_sjr-baseline-widely-color: var(--sjr-baseline-widely-color, light-dark(#13774a, #6bdaa1));
+  --_sjr-baseline-newly-color: var(--sjr-baseline-newly-color, light-dark(#2357b3, #91b7ff));
+  --_sjr-baseline-limited-color: var(--sjr-baseline-limited-color, light-dark(#9a4a12, #ffbd7d));
+  --_sjr-baseline-unknown-color: var(--sjr-baseline-unknown-color, light-dark(#576676, #a9b5c6));
+}
+
+.inline-card {
+  --_sjr-baseline-indicator-color: var(--_sjr-baseline-unknown-color);
+  --_sjr-baseline-indicator-size: var(--sjr-baseline-indicator-size, 0.7rem);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sjr-baseline-gap, 0.5rem);
+  max-inline-size: 100%;
+  padding: var(--sjr-baseline-padding, 0.85rem);
+
+  font-family: var(--sjr-baseline-font-family, inherit);
+  font-size: var(--sjr-baseline-font-size, inherit);
+  font-weight: var(--sjr-baseline-font-weight, inherit);
+  line-height: var(--sjr-baseline-line-height, 1);
+  overflow-wrap: anywhere;
+
+  color: var(--sjr-baseline-color, light-dark(#17212e, #e7edf6));
+  background-color: var(--sjr-baseline-background, light-dark(#f6f8fb, #1c2430));
+  border-radius: var(--sjr-baseline-radius, 15px);
+  corner-shape: squircle;
+  box-shadow: light-dark(
+      color-mix(in oklch, white 88%, var(--_sjr-baseline-indicator-color)),
+      color-mix(in oklch, black 42%, var(--_sjr-baseline-indicator-color))
+    )
+    0px 1px 4px;
+
+  &[data-baseline-status='widely'] {
+    --_sjr-baseline-indicator-color: var(--_sjr-baseline-widely-color);
+  }
+
+  &[data-baseline-status='newly'] {
+    --_sjr-baseline-indicator-color: var(--_sjr-baseline-newly-color);
+  }
+
+  &[data-baseline-status='limited'] {
+    --_sjr-baseline-indicator-color: var(--_sjr-baseline-limited-color);
+  }
+
+  &:any-link {
+    text-decoration: none;
+  }
+
+  &:any-link:hover {
+    background-color: var(
+      --sjr-baseline-background-hover,
+      var(--sjr-baseline-background, light-dark(#d2d6dc, #293445))
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sjr-baseline-focus-color, light-dark(#2155a7, #9ab8ff));
+    outline-offset: 2px;
+  }
+
+  > .indicator {
+    flex: none;
+    inline-size: var(--_sjr-baseline-indicator-size);
+    block-size: var(--_sjr-baseline-indicator-size);
+    border-radius: 50%;
+    background-color: var(--_sjr-baseline-indicator-color);
+    box-shadow: 0 0 0 var(--sjr-baseline-indicator-ring-width, 0.18rem)
+      color-mix(in srgb, var(--_sjr-baseline-indicator-color) 24%, transparent);
+  }
+
+  > .label {
+    font-weight: var(--sjr-baseline-label-font-weight, var(--sjr-baseline-font-weight, 650));
+    text-box: trim-both cap alphabetic;
+    text-align: center;
+  }
+
+  > .status {
+    text-box: trim-both cap alphabetic;
+  }
+
+  &:any-link > .status {
+    padding: 0.5rem;
+    border-radius: 15px;
+    corner-shape: squircle;
+    font-size: var(--sjr-baseline-status-font-size, 0.875em);
+    background-color: var(
+      --sjr-baseline-status-background,
+      color-mix(in srgb, var(--_sjr-baseline-indicator-color) 12%, transparent)
+    );
+  }
+}
