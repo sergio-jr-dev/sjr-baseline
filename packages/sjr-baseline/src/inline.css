@@ -1,6 +1,13 @@
+* {
+  box-sizing: border-box;
+}
+
 :host {
   display: inline-block;
   max-inline-size: 100%;
+
+  --_sjr-baseline-text: light-dark(#17212e, #e7edf6);
+  --_sjr-baseline-surface: light-dark(#f6f8fb, #1c2430);
 
   /* Baseline accents for the indicator states */
   --_sjr-baseline-widely-color: var(--sjr-baseline-widely-color, light-dark(#13774a, #6bdaa1));
@@ -9,34 +16,20 @@
   --_sjr-baseline-unknown-color: var(--sjr-baseline-unknown-color, light-dark(#576676, #a9b5c6));
 }
 
-.inline-card {
+:is(.inline-card, .badge-card) {
   --_sjr-baseline-indicator-color: var(--_sjr-baseline-unknown-color);
-  --_sjr-baseline-indicator-size: var(--sjr-baseline-indicator-size, 0.7rem);
-
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--sjr-baseline-gap, 0.5rem);
-  max-inline-size: 100%;
-  padding: var(--sjr-baseline-padding, 0.85rem);
 
   font-family: var(--sjr-baseline-font-family, inherit);
-  font-size: var(--sjr-baseline-font-size, inherit);
-  font-weight: var(--sjr-baseline-font-weight, inherit);
   line-height: var(--sjr-baseline-line-height, 1);
-  overflow-wrap: anywhere;
-
-  color: var(--sjr-baseline-color, light-dark(#17212e, #e7edf6));
-  background-color: var(--sjr-baseline-background, light-dark(#f6f8fb, #1c2430));
-  border-radius: var(--sjr-baseline-radius, 15px);
-  corner-shape: squircle;
   box-shadow: light-dark(
       color-mix(in oklch, white 88%, var(--_sjr-baseline-indicator-color)),
       color-mix(in oklch, black 42%, var(--_sjr-baseline-indicator-color))
     )
     0px 1px 4px;
+  border-radius: var(--sjr-baseline-badge-radius, var(--sjr-baseline-radius, 15px));
+  corner-shape: squircle;
+  color: var(--sjr-baseline-color, var(--_sjr-baseline-text));
+  background-color: var(--sjr-baseline-background, var(--_sjr-baseline-surface));
 
   &[data-baseline-status='widely'] {
     --_sjr-baseline-indicator-color: var(--_sjr-baseline-widely-color);
@@ -49,6 +42,22 @@
   &[data-baseline-status='limited'] {
     --_sjr-baseline-indicator-color: var(--_sjr-baseline-limited-color);
   }
+}
+
+.inline-card {
+  --_sjr-baseline-indicator-size: var(--sjr-baseline-indicator-size, 0.7rem);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sjr-baseline-gap, 0.5rem);
+  max-inline-size: 100%;
+  padding: var(--sjr-baseline-padding, 0.85rem);
+
+  font-size: var(--sjr-baseline-font-size, inherit);
+  font-weight: var(--sjr-baseline-font-weight, inherit);
+  overflow-wrap: anywhere;
 
   &:any-link {
     text-decoration: none;
@@ -95,5 +104,29 @@
       --sjr-baseline-status-background,
       color-mix(in srgb, var(--_sjr-baseline-indicator-color) 12%, transparent)
     );
+  }
+}
+
+.badge-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sjr-baseline-badge-gap, var(--sjr-baseline-gap, 0.375rem));
+  min-block-size: 1.75rem;
+  max-inline-size: 100%;
+  padding: var(--sjr-baseline-badge-padding, var(--sjr-baseline-padding, 0.25rem 0.5rem));
+
+  font-size: var(--sjr-baseline-badge-font-size, var(--sjr-baseline-font-size, 0.875rem));
+  font-weight: var(--sjr-baseline-badge-font-weight, var(--sjr-baseline-font-weight, 650));
+
+  > svg {
+    flex: none;
+    inline-size: var(--sjr-baseline-badge-icon-size, 1.2rem);
+    block-size: auto;
+  }
+
+  > .status {
+    overflow-wrap: anywhere;
+    text-box: trim-both cap alphabetic;
   }
 }
