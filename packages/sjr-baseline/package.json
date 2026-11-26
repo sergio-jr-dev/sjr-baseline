@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/sjr-baseline.js"
+    ".": "./src/sjr-baseline.js",
+    "./lit": "./src/sjr-baseline-lit.js"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
   }
 }
