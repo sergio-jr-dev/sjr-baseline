@@ -1,25 +1,11 @@
+import { BASELINE_MESSAGES } from './messages.js';
 import { fetchFeature } from './webstatus.js';
-
-const BASELINE_STATUS = {
-  widely: {
-    title: 'Ampliamente disponible',
-  },
-  newly: {
-    title: 'Recientemente disponible',
-  },
-  limited: {
-    title: 'Disponibilidad limitada',
-  },
-  unknown: {
-    title: 'Estado desconocido',
-  },
-};
 
 class SjrBaseline extends HTMLElement {
   #connected = false;
   #content;
   #controller = null;
-  #view = { name: '', status: 'Indica una funcionalidad', statusCode: 'unknown', link: '' };
+  #view = { name: '', feedback: 'withoutId' };
 
   constructor() {
     super();
@@ -47,13 +33,30 @@ class SjrBaseline extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ['feature-id'];
+    return ['feature-id', 'lang'];
   }
 
   attributeChangedCallback(nameAttribute, oldValue, newValue) {
-    if (nameAttribute === 'feature-id' && oldValue !== newValue && this.#connected) {
+    if (oldValue === newValue || !this.#connected) return;
+
+    if (nameAttribute === 'feature-id') {
       this.loadFeature();
+    } else if (nameAttribute === 'lang') {
+      this.render();
     }
+  }
+
+  get locale() {
+    return this.getAttribute('lang') || document.documentElement.lang || 'es-ES';
+  }
+
+  get language() {
+    const [language] = this.locale.toLowerCase().split('-');
+    return language === 'en' ? 'en' : 'es';
+  }
+
+  get messages() {
+    return BASELINE_MESSAGES[this.language];
   }
 
   async loadFeature() {
@@ -64,13 +67,13 @@ class SjrBaseline extends HTMLElement {
     const abortController = new AbortController();
     this.#controller = abortController;
 
-    this.#view = { name: '', status: 'Cargando...' };
+    this.#view = { name: '', feedback: 'loading' };
     this.render();
 
     const featureId = this.getAttribute('feature-id');
 
     if (!featureId) {
-      this.#view = { name: '', status: 'Indica una funcionalidad' };
+      this.#view = { name: '', feedback: 'withoutId' };
       return this.render();
     }
 
@@ -80,17 +83,16 @@ class SjrBaseline extends HTMLElement {
       if (abortController.signal.aborted) return;
 
       if (feature === null) {
-        this.#view = { name: '', status: 'Funcionalidad desconocida' };
+        this.#view = { name: '', feedback: 'unknown' };
       } else {
         const baselineStatus = feature.baseline?.status;
-        const statusCode = Object.hasOwn(BASELINE_STATUS, baselineStatus)
+        const statusCode = Object.hasOwn(this.messages.status, baselineStatus)
           ? baselineStatus
           : 'unknown';
         const baselineLink = `https://webstatus.dev/features/${encodeURIComponent(featureId)}`;
 
         this.#view = {
           name: feature.name,
-          status: BASELINE_STATUS[statusCode].title,
           statusCode,
           link: baselineLink,
         };
@@ -102,7 +104,7 @@ class SjrBaseline extends HTMLElement {
         console.log('Fetch aborted');
       } else {
         console.error('Error fetching feature:', error);
-        this.#view = { name: '', status: 'No se pudo cargar el estado' };
+        this.#view = { name: '', feedback: 'error' };
       }
     }
 
@@ -110,16 +112,18 @@ class SjrBaseline extends HTMLElement {
   }
 
   render() {
-    const $link = document.createElement(this.#view.link ? 'a' : 'span');
+    const { name, link, statusCode, feedback } = this.#view;
+    const messages = this.messages;
+    const $link = document.createElement(link ? 'a' : 'span');
     $link.setAttribute('part', 'container');
     $link.setAttribute('class', 'inline-card');
 
-    if (this.#view.link) {
-      $link.setAttribute('href', this.#view.link);
+    if (link) {
+      $link.setAttribute('href', link);
       $link.setAttribute('target', '_blank');
       $link.setAttribute('rel', 'noopener noreferrer');
-      $link.setAttribute('title', 'Ver detalle en webstatus.dev. Se abrirá en una pestaña nueva.');
-      $link.dataset.baselineStatus = this.#view.statusCode;
+      $link.setAttribute('title', messages.linkDescription);
+      $link.dataset.baselineStatus = statusCode;
     }
 
     const $dotStatus = document.createElement('span');
@@ -128,18 +132,18 @@ class SjrBaseline extends HTMLElement {
     $dotStatus.setAttribute('class', 'indicator');
     $dotStatus.setAttribute('aria-hidden', 'true');
 
-    if (this.#view.name !== '') {
+    if (name !== '') {
       const $featureName = document.createElement('span');
       $featureName.setAttribute('part', 'label');
       $featureName.setAttribute('class', 'label');
-      $featureName.textContent = this.#view.name;
+      $featureName.textContent = name;
       $link.append($featureName);
     }
 
     const $featureStatus = document.createElement('span');
     $featureStatus.setAttribute('part', 'status');
     $featureStatus.setAttribute('class', 'status');
-    $featureStatus.textContent = this.#view.status;
+    $featureStatus.textContent = link ? messages.status[statusCode] : messages.feedback[feedback];
     $link.append($featureStatus);
 
     this.#content.replaceChildren($link);
