@@ -3,7 +3,6 @@ const API_ENDPOINT = 'https://api.webstatus.dev/v1/features/';
 export const fetchFeature = async (featureId, { signal } = {}) => {
   const responde = await fetch(`${API_ENDPOINT}${encodeURIComponent(featureId)}`, {
     signal,
-    cache: 'force-cache',
   });
 
   if (responde.status === 404) {

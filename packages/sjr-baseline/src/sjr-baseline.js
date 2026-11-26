@@ -1,3 +1,4 @@
+import { BASELINE_ICONS_RAW } from './baseline-icons.js';
 import { BASELINE_MESSAGES } from './messages.js';
 import { fetchFeature } from './webstatus.js';
 
@@ -33,7 +34,7 @@ class SjrBaseline extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ['feature-id', 'lang'];
+    return ['feature-id', 'lang', 'variant'];
   }
 
   attributeChangedCallback(nameAttribute, oldValue, newValue) {
@@ -41,7 +42,7 @@ class SjrBaseline extends HTMLElement {
 
     if (nameAttribute === 'feature-id') {
       this.loadFeature();
-    } else if (nameAttribute === 'lang') {
+    } else if (nameAttribute === 'lang' || nameAttribute === 'variant') {
       this.render();
     }
   }
@@ -112,49 +113,78 @@ class SjrBaseline extends HTMLElement {
   }
 
   render() {
+    const componentVariant = this.getAttribute('variant');
+
     const { name, link, statusCode, feedback } = this.#view;
     const messages = this.messages;
+    let children;
 
-    const $link = document.createElement(link ? 'a' : 'span');
-    $link.setAttribute('part', 'container');
-    $link.setAttribute('class', 'inline-card');
+    if (componentVariant !== 'badge') {
+      const $link = document.createElement(link ? 'a' : 'span');
+      $link.setAttribute('part', 'container');
+      $link.setAttribute('class', 'inline-card');
 
-    const children = [$link];
+      children = [$link];
 
-    if (link) {
-      $link.setAttribute('href', link);
-      $link.setAttribute('target', '_blank');
-      $link.setAttribute('rel', 'noopener noreferrer');
-      $link.setAttribute('aria-describedby', 'sr-description');
-      $link.dataset.baselineStatus = statusCode;
+      if (link) {
+        $link.setAttribute('href', link);
+        $link.setAttribute('target', '_blank');
+        $link.setAttribute('rel', 'noopener noreferrer');
+        $link.setAttribute('aria-describedby', 'sr-description');
+        $link.dataset.baselineStatus = statusCode;
 
-      const $srDescription = document.createElement('span');
-      $srDescription.setAttribute('hidden', '');
-      $srDescription.setAttribute('id', 'sr-description');
-      $srDescription.textContent = messages.linkDescription;
+        const $srDescription = document.createElement('span');
+        $srDescription.setAttribute('hidden', '');
+        $srDescription.setAttribute('id', 'sr-description');
+        $srDescription.textContent = messages.linkDescription;
 
-      children.push($srDescription);
+        children.push($srDescription);
+      }
+
+      const $dotStatus = document.createElement('span');
+      $dotStatus.setAttribute('part', 'indicator');
+      $dotStatus.setAttribute('class', 'indicator');
+      $dotStatus.setAttribute('aria-hidden', 'true');
+      $link.append($dotStatus);
+
+      if (name !== '') {
+        const $featureName = document.createElement('span');
+        $featureName.setAttribute('part', 'label');
+        $featureName.setAttribute('class', 'label');
+        $featureName.textContent = name;
+        $link.append($featureName);
+      }
+
+      const $featureStatus = document.createElement('span');
+      $featureStatus.setAttribute('part', 'status');
+      $featureStatus.setAttribute('class', 'status');
+      $featureStatus.textContent = link ? messages.status[statusCode] : messages.feedback[feedback];
+      $link.append($featureStatus);
+    } else {
+      const $span = document.createElement('span');
+      $span.setAttribute('part', 'container');
+      $span.setAttribute('class', 'badge-card');
+
+      if (statusCode) {
+        $span.dataset.baselineStatus = statusCode;
+      }
+
+      children = [$span];
+
+      const $template = document.createElement('template');
+      $template.innerHTML = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
+
+      const $baselineIcon = $template.content.firstElementChild;
+      $baselineIcon.setAttribute('aria-hidden', 'true');
+      $baselineIcon.setAttribute('part', 'indicator');
+      $span.append($baselineIcon);
+
+      const $featureStatus = document.createElement('span');
+      $featureStatus.setAttribute('part', 'status');
+      $featureStatus.setAttribute('class', 'status');
+      $featureStatus.textContent = link ? messages.status[statusCode] : messages.feedback[feedback];
+      $span.append($featureStatus);
     }
-
-    const $dotStatus = document.createElement('span');
-    $dotStatus.setAttribute('part', 'indicator');
-    $dotStatus.setAttribute('class', 'indicator');
-    $dotStatus.setAttribute('aria-hidden', 'true');
-    $link.append($dotStatus);
-
-    if (name !== '') {
-      const $featureName = document.createElement('span');
-      $featureName.setAttribute('part', 'label');
-      $featureName.setAttribute('class', 'label');
-      $featureName.textContent = name;
-      $link.append($featureName);
-    }
-
-    const $featureStatus = document.createElement('span');
-    $featureStatus.setAttribute('part', 'status');
-    $featureStatus.setAttribute('class', 'status');
-    $featureStatus.textContent = link ? messages.status[statusCode] : messages.feedback[feedback];
-    $link.append($featureStatus);
 
     this.#content.replaceChildren(...children);
   }
