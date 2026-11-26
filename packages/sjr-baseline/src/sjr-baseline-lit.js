@@ -1,8 +1,27 @@
 import { LitElement, html } from 'lit';
 
+import { BASELINE_MESSAGES } from './messages.js';
+
 const cssLink = new URL('./inline.css', import.meta.url).href;
 
 class SjrBaseline extends LitElement {
+  static properties = {
+    _componentLang: { type: String, attribute: 'lang' },
+  };
+
+  get locale() {
+    return this._componentLang || document.documentElement.lang || 'es-ES';
+  }
+
+  get language() {
+    const [language] = this.locale.toLowerCase().split('-');
+    return language === 'en' ? 'en' : 'es';
+  }
+
+  get messages() {
+    return BASELINE_MESSAGES[this.language];
+  }
+
   render() {
     return html`
       <link rel="stylesheet" href=${cssLink} />
@@ -18,11 +37,9 @@ class SjrBaseline extends LitElement {
         >
           <span part="indicator" class="indicator" aria-hidden="true"></span>
           <span part="label" class="label">Anchor position container queries</span>
-          <span part="status" class="status">Limited availability</span>
+          <span part="status" class="status">${this.messages.status.limited}</span>
         </a>
-        <span hidden="" id="sr-description">
-          View details on webstatus.dev. Opens in a new tab.
-        </span>
+        <span hidden="" id="sr-description">${this.messages.linkDescription}</span>
       </div>
     `;
   }
