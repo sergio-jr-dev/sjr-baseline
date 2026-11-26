@@ -15,7 +15,7 @@ class SjrBaseline extends HTMLElement {
     $stylesheet.rel = 'stylesheet';
     $stylesheet.href = new URL('./inline.css', import.meta.url).href;
 
-    this.#content = document.createElement('span');
+    this.#content = document.createElement('div');
     shadowRoot.append($stylesheet, this.#content);
   }
 
@@ -114,23 +114,33 @@ class SjrBaseline extends HTMLElement {
   render() {
     const { name, link, statusCode, feedback } = this.#view;
     const messages = this.messages;
+
     const $link = document.createElement(link ? 'a' : 'span');
     $link.setAttribute('part', 'container');
     $link.setAttribute('class', 'inline-card');
+
+    const children = [$link];
 
     if (link) {
       $link.setAttribute('href', link);
       $link.setAttribute('target', '_blank');
       $link.setAttribute('rel', 'noopener noreferrer');
-      $link.setAttribute('title', messages.linkDescription);
+      $link.setAttribute('aria-describedby', 'sr-description');
       $link.dataset.baselineStatus = statusCode;
+
+      const $srDescription = document.createElement('span');
+      $srDescription.setAttribute('hidden', '');
+      $srDescription.setAttribute('id', 'sr-description');
+      $srDescription.textContent = messages.linkDescription;
+
+      children.push($srDescription);
     }
 
     const $dotStatus = document.createElement('span');
-    $link.append($dotStatus);
     $dotStatus.setAttribute('part', 'indicator');
     $dotStatus.setAttribute('class', 'indicator');
     $dotStatus.setAttribute('aria-hidden', 'true');
+    $link.append($dotStatus);
 
     if (name !== '') {
       const $featureName = document.createElement('span');
@@ -146,7 +156,7 @@ class SjrBaseline extends HTMLElement {
     $featureStatus.textContent = link ? messages.status[statusCode] : messages.feedback[feedback];
     $link.append($featureStatus);
 
-    this.#content.replaceChildren($link);
+    this.#content.replaceChildren(...children);
   }
 }
 
