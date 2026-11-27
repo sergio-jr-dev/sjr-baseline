@@ -10,9 +10,9 @@
   --_sjr-baseline-surface: light-dark(#f6f8fb, #1c2430);
 
   /* Baseline accents for the indicator states */
-  --_sjr-baseline-widely-color: var(--sjr-baseline-widely-color, light-dark(#13774a, #6bdaa1));
-  --_sjr-baseline-newly-color: var(--sjr-baseline-newly-color, light-dark(#2357b3, #91b7ff));
-  --_sjr-baseline-limited-color: var(--sjr-baseline-limited-color, light-dark(#9a4a12, #ffbd7d));
+  --_sjr-baseline-widely-color: var(--sjr-baseline-widely-color, #1ea446);
+  --_sjr-baseline-newly-color: var(--sjr-baseline-newly-color, #1b6ef3);
+  --_sjr-baseline-limited-color: var(--sjr-baseline-limited-color, #f09409);
   --_sjr-baseline-unknown-color: var(--sjr-baseline-unknown-color, light-dark(#576676, #a9b5c6));
 }
 

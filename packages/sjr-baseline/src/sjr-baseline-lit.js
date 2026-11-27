@@ -1,5 +1,7 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
+import { BASELINE_ICONS_RAW } from './baseline-icons.js';
 import { BASELINE_MESSAGES } from './messages.js';
 import { fetchFeature } from './webstatus.js';
 
@@ -12,6 +14,7 @@ class SjrBaseline extends LitElement {
   static properties = {
     _componentLang: { type: String, attribute: 'lang' },
     _componentFeatureId: { type: String, attribute: 'feature-id' },
+    _componentVariant: { type: String, attribute: 'variant' },
     view: { attribute: false },
   };
 
@@ -112,16 +115,28 @@ class SjrBaseline extends LitElement {
     const { name, link, statusCode, feedback } = this.view;
     const messages = this.messages;
 
+    const cssStyles = html`<link rel="stylesheet" href=${cssLink} />`;
+    const statusLabel = link ? messages.status[statusCode] : messages.feedback[feedback];
+    const icon = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
+
     const content = html`
       <span part="indicator" class="indicator" aria-hidden="true"></span>
       ${name ? html`<span part="label" class="label">${name}</span>` : ''}
-      <span part="status" class="status">
-        ${link ? messages.status[statusCode] : messages.feedback[feedback]}
+      <span part="status" class="status"> ${statusLabel} </span>
+    `;
+
+    const badge = html`
+      ${cssStyles}
+      <span part="container" class="badge-card" data-baseline-status=${statusCode ?? nothing}>
+        ${unsafeSVG(icon)}
+        <span part="status" class="status">${statusLabel}</span>
       </span>
     `;
 
+    if (this._componentVariant === 'badge') return badge;
+
     return html`
-      <link rel="stylesheet" href=${cssLink} />
+      ${cssStyles}
       <div>
         ${
           link
