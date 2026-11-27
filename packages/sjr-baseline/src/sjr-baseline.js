@@ -210,7 +210,7 @@ class SjrBaseline extends HTMLElement {
     const supportMessages = messages.browserSupport;
 
     const $browserList = document.createElement('ul');
-    $browserList.setAttribute('rol', 'list');
+    $browserList.setAttribute('role', 'list');
     $browserList.setAttribute('part', 'browser-list');
     $browserList.setAttribute('aria-label', messages.browserVersions);
 
