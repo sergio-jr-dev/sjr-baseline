@@ -272,7 +272,7 @@ class SjrBaseline extends HTMLElement {
       children = [$span];
 
       $span.append(this.createSvgIcon(BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData));
-      $span.append(this.createStatusDot(), $featureStatus);
+      $span.append($featureStatus);
 
       return this.#content.replaceChildren(...children);
     }
