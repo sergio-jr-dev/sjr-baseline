@@ -1,0 +1,23 @@
+---
+title: sjr-baseline
+description: Un Web Componnet para mostrar el estado baseline de CSS, HTML y Javacript proveniente de webstatus.dev
+template: splash # Remove or comment out this line to display the site sidebar on this page.
+hero:
+  tagline: Un Web Componnet para mostrar el estado baseline de CSS, HTML y Javacript proveniente de webstatus.dev
+  image:
+    file: ../../../assets/component-example.webp
+  actions:
+    - text: Primeros pasos
+      link: /es/started/quick-start/
+      icon: right-arrow
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Características
+
+<CardGrid stagger>
+  <Card title="Dos lenguajes" icon="seti:javascript">
+    Disponible como Web Component nativo o como componente de Lit.
+  </Card>
+</CardGrid>
