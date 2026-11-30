@@ -1,4 +1,29 @@
+import { getBrowserVersion } from './webstatus.js';
+
 const activeTooltips = new WeakMap();
+const connectedTooltips = new WeakSet();
+
+function describeBrowserSupport(platform, implementation, messages) {
+  const version = getBrowserVersion(implementation);
+  if (version) return `${platform} ${messages.since} ${version}`;
+
+  const status = implementation?.status;
+  if (status === 'unavailable') return `${platform} ${messages.unavailable}`;
+  if (status === 'available') return `${platform} ${messages.available}`;
+  return `${platform} ${messages.noData}`;
+}
+
+export function getBrowserTooltipText(browserId, browser, browserImplementations, messages) {
+  const desktop = browserImplementations?.[browserId];
+  const details = [describeBrowserSupport(messages.desktop, desktop, messages)];
+
+  if (browser.mobile) {
+    const { id, platform } = browser.mobile;
+    details.push(describeBrowserSupport(platform, browserImplementations?.[id], messages));
+  }
+
+  return `${browser.name}: ${details.join(', ')}`;
+}
 
 export function dismissCardTooltip(root) {
   const active = activeTooltips.get(root.ownerDocument);
@@ -6,8 +31,7 @@ export function dismissCardTooltip(root) {
 }
 
 export function createCardTooltip(trigger, id, text) {
-  const doc = trigger.ownerDocument;
-  const tooltip = doc.createElement('span');
+  const tooltip = trigger.ownerDocument.createElement('span');
   tooltip.id = id;
   tooltip.setAttribute('part', 'tooltip');
   tooltip.setAttribute('role', 'tooltip');
@@ -16,16 +40,25 @@ export function createCardTooltip(trigger, id, text) {
   const description = trigger.getAttribute('aria-describedby');
   trigger.setAttribute('aria-describedby', `${id} ${description}`);
 
+  connectCardTooltip(trigger, tooltip);
+  return tooltip;
+}
+
+export function connectCardTooltip(trigger, tooltip) {
   if (
     typeof tooltip.showPopover !== 'function' ||
     !CSS.supports('position-area: bottom span-all')
   ) {
     tooltip.hidden = true;
-    trigger.title = text;
-    return tooltip;
+    trigger.title = tooltip.textContent;
+    return;
   }
 
-  const anchor = `--sjr-baseline-${id}`;
+  if (connectedTooltips.has(tooltip)) return;
+  connectedTooltips.add(tooltip);
+
+  const doc = trigger.ownerDocument;
+  const anchor = `--sjr-baseline-${tooltip.id}`;
   trigger.style.setProperty('anchor-name', anchor);
   tooltip.style.setProperty('position-anchor', anchor);
   tooltip.setAttribute('popover', 'manual');
@@ -82,10 +115,14 @@ export function createCardTooltip(trigger, id, text) {
       );
     });
 
-  const hideWhenInactive = () =>
+  const hideWhenInactive = (event) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && (trigger.contains(next) || tooltip.contains(next))) return;
+
     schedule(() => {
       if (!trigger.matches(':hover, :focus-visible') && !tooltip.matches(':hover')) hide();
     });
+  };
 
   trigger.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') show();
@@ -95,6 +132,4 @@ export function createCardTooltip(trigger, id, text) {
   trigger.addEventListener('blur', hideWhenInactive);
   trigger.addEventListener('click', hide);
   tooltip.addEventListener('pointerleave', hideWhenInactive);
-
-  return tooltip;
 }

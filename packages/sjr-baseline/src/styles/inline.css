@@ -284,7 +284,7 @@
     inset: auto;
     position-area: bottom span-all;
     position-try-fallbacks: flip-block;
-    position-visibility: anchors-visible;
+    position-visibility: anchor-visible;
     inline-size: max-content;
     max-inline-size: min(16rem, calc(100vi - 1rem));
     margin: var(--_sjr-baseline-tooltip-offset) 0.5rem;

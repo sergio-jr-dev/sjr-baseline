@@ -4,26 +4,11 @@ import {
   UNKNOWN_VERSION_ICON_RAW,
   CHECK_VERSION_ICON_RAW,
 } from './baseline-icons.js';
-import { createCardTooltip, dismissCardTooltip } from './card-tooltip.js';
+import { createCardTooltip, dismissCardTooltip, getBrowserTooltipText } from './card-tooltip.js';
 import { BASELINE_MESSAGES } from './messages.js';
-import { fetchFeature } from './webstatus.js';
+import { fetchFeature, getBrowserVersion, toFeatureView } from './webstatus.js';
 
 const LINK_DESCRIPTION_ID = 'sr-description';
-
-function getBrowserVersion(implementation) {
-  return implementation?.status !== 'unavailable' && typeof implementation?.version === 'string'
-    ? implementation.version.trim()
-    : '';
-}
-
-function describeBrowserSupport(platform, implementation, version, messages) {
-  if (version) return `${platform} ${messages.since} ${version}`;
-
-  const status = implementation?.status;
-  if (status === 'unavailable') return `${platform} ${messages.unavailable}`;
-  if (status === 'available') return `${platform} ${messages.available}`;
-  return `${platform} ${messages.noData}`;
-}
 
 class SjrBaseline extends HTMLElement {
   #connected = false;
@@ -37,7 +22,7 @@ class SjrBaseline extends HTMLElement {
 
     const $stylesheet = document.createElement('link');
     $stylesheet.rel = 'stylesheet';
-    $stylesheet.href = new URL('./inline.css', import.meta.url).href;
+    $stylesheet.href = new URL('./styles/inline.css', import.meta.url).href;
 
     this.#content = document.createElement('div');
     shadowRoot.append($stylesheet, this.#content);
@@ -111,23 +96,7 @@ class SjrBaseline extends HTMLElement {
 
       if (abortController.signal.aborted) return;
 
-      if (feature === null) {
-        this.#view = { name: '', feedback: 'unknown' };
-      } else {
-        const baselineStatus = feature.baseline?.status;
-        const statusCode = Object.hasOwn(this.messages.status, baselineStatus)
-          ? baselineStatus
-          : 'unknown';
-        const baselineLink = `https://webstatus.dev/features/${encodeURIComponent(featureId)}`;
-
-        this.#view = {
-          name: feature.name,
-          browserImplementations: feature.browser_implementations,
-          baselineAge: feature.baseline?.low_date,
-          statusCode,
-          link: baselineLink,
-        };
-      }
+      this.#view = toFeatureView(feature, featureId);
     } catch (error) {
       if (abortController.signal.aborted) return;
 
@@ -143,17 +112,6 @@ class SjrBaseline extends HTMLElement {
   }
 
   // Reusable DOM parts for component variants
-  createBaselineIcon(statusCode) {
-    const $template = document.createElement('template');
-    $template.innerHTML = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
-
-    const $baselineIcon = $template.content.firstElementChild;
-    $baselineIcon.setAttribute('aria-hidden', 'true');
-    $baselineIcon.setAttribute('part', 'indicator');
-
-    return $baselineIcon;
-  }
-
   createStatusDot() {
     const $dotStatus = document.createElement('span');
     $dotStatus.setAttribute('part', 'indicator');
@@ -172,37 +130,13 @@ class SjrBaseline extends HTMLElement {
     return $featureName;
   }
 
-  createBrowserIcon(browser) {
+  createSvgIcon(svg) {
     const $template = document.createElement('template');
-    $template.innerHTML = browser.icon;
+    $template.innerHTML = svg;
 
-    const $browserIcon = $template.content.firstElementChild;
-    $browserIcon.setAttribute('aria-hidden', 'true');
-    $browserIcon.setAttribute('part', 'browser-icon');
+    const $icon = $template.content.firstElementChild;
 
-    return $browserIcon;
-  }
-
-  createUnknownIcon() {
-    const $template = document.createElement('template');
-    $template.innerHTML = UNKNOWN_VERSION_ICON_RAW;
-
-    const $unknownIcon = $template.content.firstElementChild;
-    $unknownIcon.setAttribute('aria-hidden', 'true');
-    $unknownIcon.setAttribute('part', 'unknown-icon');
-
-    return $unknownIcon;
-  }
-
-  createVersionIcon() {
-    const $template = document.createElement('template');
-    $template.innerHTML = CHECK_VERSION_ICON_RAW;
-
-    const $versionIcon = $template.content.firstElementChild;
-    $versionIcon.setAttribute('aria-hidden', 'true');
-    $versionIcon.setAttribute('part', 'version-icon');
-
-    return $versionIcon;
+    return $icon;
   }
 
   createBrowserList(browserImplementations, link, messages) {
@@ -229,34 +163,20 @@ class SjrBaseline extends HTMLElement {
       $browserVersion.setAttribute('part', 'browser-version');
 
       if (version && versionType === 'icon') {
-        $browserVersion.append(this.createVersionIcon());
+        $browserVersion.append(this.createSvgIcon(CHECK_VERSION_ICON_RAW));
       } else if (!version) {
-        $browserVersion.append(this.createUnknownIcon());
+        $browserVersion.append(this.createSvgIcon(UNKNOWN_VERSION_ICON_RAW));
       } else {
         $browserVersion.textContent = version;
       }
 
       const $browserItem = document.createElement('li');
-      $browserChip.append(this.createBrowserIcon(browser), $browserVersion);
+      $browserChip.append(this.createSvgIcon(browser.icon), $browserVersion);
 
-      const details = [
-        describeBrowserSupport(supportMessages.desktop, desktop, version, supportMessages),
-      ];
-      if (browser.mobile) {
-        const mobile = browserImplementations?.[browser.mobile.id];
-        details.push(
-          describeBrowserSupport(
-            browser.mobile.platform,
-            mobile,
-            getBrowserVersion(mobile),
-            supportMessages,
-          ),
-        );
-      }
       const $tooltip = createCardTooltip(
         $browserChip,
         `tooltip-${browserId}`,
-        `${browser.name}: ${details.join(', ')}`,
+        getBrowserTooltipText(browserId, browser, browserImplementations, supportMessages),
       );
       $browserItem.append($browserChip, $tooltip);
       $browserList.append($browserItem);
@@ -314,7 +234,9 @@ class SjrBaseline extends HTMLElement {
 
       const $heading = document.createElement('div');
       $heading.className = 'card-heading';
-      $heading.append(this.createBaselineIcon(statusCode));
+      $heading.append(
+        this.createSvgIcon(BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData),
+      );
       if (name) $heading.append(this.createFeatureName(name));
 
       const $details = document.createElement('div');
@@ -349,7 +271,7 @@ class SjrBaseline extends HTMLElement {
 
       children = [$span];
 
-      $span.append(this.createBaselineIcon(statusCode));
+      $span.append(this.createSvgIcon(BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData));
       $span.append(this.createStatusDot(), $featureStatus);
 
       return this.#content.replaceChildren(...children);
