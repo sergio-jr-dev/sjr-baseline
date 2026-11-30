@@ -1,11 +1,18 @@
 import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
-import { BASELINE_ICONS_RAW } from './baseline-icons.js';
+import {
+  BASELINE_ICONS_RAW,
+  BROWSERS,
+  UNKNOWN_VERSION_ICON_RAW,
+  CHECK_VERSION_ICON_RAW,
+} from './baseline-icons.js';
+import { connectCardTooltip, dismissCardTooltip, getBrowserTooltipText } from './card-tooltip.js';
 import { BASELINE_MESSAGES } from './messages.js';
-import { fetchFeature } from './webstatus.js';
+import { fetchFeature, getBrowserVersion, toFeatureView } from './webstatus.js';
 
-const cssLink = new URL('./inline.css', import.meta.url).href;
+const cssLink = new URL('./styles/inline.css', import.meta.url).href;
+const statusDot = html`<span part="indicator" class="indicator" aria-hidden="true"></span>`;
 
 class SjrBaseline extends LitElement {
   connected = false;
@@ -15,6 +22,7 @@ class SjrBaseline extends LitElement {
     _componentLang: { type: String, attribute: 'lang' },
     _componentFeatureId: { type: String, attribute: 'feature-id' },
     _componentVariant: { type: String, attribute: 'variant' },
+    _componentBrowserVersion: { type: String, attribute: 'browser-version' },
     view: { attribute: false },
   };
 
@@ -35,9 +43,20 @@ class SjrBaseline extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.connected = false;
+    dismissCardTooltip(this.renderRoot);
 
     if (this.controller) {
       this.controller.abort();
+    }
+  }
+
+  willUpdate() {
+    dismissCardTooltip(this.renderRoot);
+  }
+
+  updated() {
+    for (const tooltip of this.renderRoot.querySelectorAll('[part="tooltip"]')) {
+      connectCardTooltip(tooltip.previousElementSibling, tooltip);
     }
   }
 
@@ -84,21 +103,7 @@ class SjrBaseline extends LitElement {
 
       if (abortController.signal.aborted) return;
 
-      if (feature === null) {
-        this.view = { name: '', feedback: 'unknown' };
-      } else {
-        const baselineStatus = feature.baseline?.status;
-        const statusCode = Object.hasOwn(this.messages.status, baselineStatus)
-          ? baselineStatus
-          : 'unknown';
-        const baselineLink = `https://webstatus.dev/features/${encodeURIComponent(featureId)}`;
-
-        this.view = {
-          name: feature.name,
-          statusCode,
-          link: baselineLink,
-        };
-      }
+      this.view = toFeatureView(feature, featureId);
     } catch (error) {
       if (abortController.signal.aborted) return;
 
@@ -111,32 +116,122 @@ class SjrBaseline extends LitElement {
     }
   }
 
-  render() {
-    const { name, link, statusCode, feedback } = this.view;
+  linkCssStyles() {
+    return html`<link rel="stylesheet" href=${cssLink} />`;
+  }
+
+  renderTooltip(id, text) {
+    return html`<span id=${id} part="tooltip" role="tooltip">${text}</span>`;
+  }
+
+  createBrowserList() {
+    const { link, browserImplementations } = this.view;
     const messages = this.messages;
+    const browsers = Object.entries(BROWSERS);
+    const versionType = this._componentBrowserVersion;
 
-    const cssStyles = html`<link rel="stylesheet" href=${cssLink} />`;
-    const statusLabel = link ? messages.status[statusCode] : messages.feedback[feedback];
-    const icon = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
+    return html`
+      <ul role="list" part="browser-list" aria-label=${messages.browserVersions}>
+        ${browsers.map(([browserId, browser]) => {
+          const desktop = browserImplementations?.[browserId];
+          const version = getBrowserVersion(desktop);
+          const tooltipId = `tooltip-${browserId}`;
+          const tooltipText = getBrowserTooltipText(
+            browserId,
+            browser,
+            browserImplementations,
+            messages.browserSupport,
+          );
+          let versionContent = version;
 
-    const content = html`
-      <span part="indicator" class="indicator" aria-hidden="true"></span>
-      ${name ? html`<span part="label" class="label">${name}</span>` : ''}
-      <span part="status" class="status"> ${statusLabel} </span>
+          if (!version) {
+            versionContent = unsafeSVG(UNKNOWN_VERSION_ICON_RAW);
+          } else if (versionType === 'icon') {
+            versionContent = unsafeSVG(CHECK_VERSION_ICON_RAW);
+          }
+
+          return html`
+            <li>
+              <a
+                part="browser-chip"
+                aria-label=${`${browser.name} · ${version || messages.unknownBrowserVersion}`}
+                href=${link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby=${`${tooltipId} sr-description`}
+              >
+                ${unsafeSVG(browser.icon)}
+                <span part="browser-version">${versionContent}</span>
+              </a>
+              ${this.renderTooltip(tooltipId, tooltipText)}
+            </li>
+          `;
+        })}
+      </ul>
     `;
+  }
 
-    const badge = html`
-      ${cssStyles}
+  renderCard(statusLabel, icon) {
+    const { name, link, statusCode, baselineAge } = this.view;
+    const messages = this.messages;
+    const year = baselineAge?.split('-')[0];
+    const cardStatus = year ? `${statusLabel} · Baseline\u00a0${year}` : statusLabel;
+    const badgeContent = html`${statusDot}<span part="status" class="status">${cardStatus}</span>`;
+
+    return html`
+      ${this.linkCssStyles()}
+      <article part="container" class="full-card" data-baseline-status=${statusCode ?? nothing}>
+        <div class="card-heading">
+          ${unsafeSVG(icon)}
+          ${name ? html`<span part="label" class="label">${name}</span>` : nothing}
+        </div>
+        <div class="card-details">
+          ${
+            link
+              ? html`
+                  <a
+                    part="baseline-badge"
+                    href=${link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-describedby="tooltip-status sr-description"
+                  >
+                    ${badgeContent}
+                  </a>
+                  ${this.renderTooltip('tooltip-status', messages.linkDetails)}
+                  ${this.createBrowserList()}
+                  <span hidden id="sr-description">${messages.linkNewTab}</span>
+                `
+              : html`<span part="baseline-badge">${badgeContent}</span>`
+          }
+        </div>
+      </article>
+    `;
+  }
+
+  renderBadge(statusLabel, icon) {
+    const { statusCode } = this.view;
+
+    return html`
+      ${this.linkCssStyles()}
       <span part="container" class="badge-card" data-baseline-status=${statusCode ?? nothing}>
         ${unsafeSVG(icon)}
         <span part="status" class="status">${statusLabel}</span>
       </span>
     `;
+  }
 
-    if (this._componentVariant === 'badge') return badge;
+  renderInline(statusLabel) {
+    const { name, link, statusCode } = this.view;
+    const linkDescription = this.messages.linkDescription;
+
+    const content = html`
+      ${statusDot} ${name ? html`<span part="label" class="label">${name}</span>` : ''}
+      <span part="status" class="status"> ${statusLabel} </span>
+    `;
 
     return html`
-      ${cssStyles}
+      ${this.linkCssStyles()}
       <div>
         ${
           link
@@ -149,14 +244,33 @@ class SjrBaseline extends LitElement {
                   rel="noopener noreferrer"
                   aria-describedby="sr-description"
                   data-baseline-status=${statusCode}
-                  >${content}</a
                 >
-                <span hidden id="sr-description">${messages.linkDescription}</span>
+                  ${content}
+                </a>
+                <span hidden id="sr-description">${linkDescription}</span>
               `
             : html`<span part="container" class="inline-card">${content}</span>`
         }
       </div>
     `;
+  }
+
+  render() {
+    // Reusable codes for components variants
+    const { link, statusCode, feedback } = this.view;
+    const messages = this.messages;
+
+    const statusLabel = link ? messages.status[statusCode] : messages.feedback[feedback];
+    const icon = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
+
+    // Component variants
+    if (this._componentVariant === 'card') {
+      return this.renderCard(statusLabel, icon);
+    }
+
+    if (this._componentVariant === 'badge') return this.renderBadge(statusLabel, icon);
+
+    return this.renderInline(statusLabel);
   }
 }
 
