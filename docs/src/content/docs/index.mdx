@@ -1,23 +1,43 @@
 ---
-title: sjr-baseline
-description: A Web Component for show CSS, HTML and JavaScript baseline status with data provided by webstatus.dev
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Baseline status and browser support
+description: Display the Baseline status and browser support of CSS, HTML and JavaScript features on your site.
+template: splash
 hero:
-  tagline: A Web Component for show CSS, HTML and JavaScript baseline status with data provided by webstatus.dev
+  title: sjr-baseline
+  tagline: Display the Baseline status and browser support of CSS, HTML and JavaScript features on your site.
   image:
-    file: ../../assets/component-example.webp
+    html: >-
+      <img src="/images/baseline-preview-en.webp" width="1296" height="936"
+      alt="Borders in a card with its Baseline status and browser versions, alpha() inline, and a limited availability badge."
+      fetchpriority="high" decoding="async">
   actions:
     - text: Get started
       link: /started/quick-start/
       icon: right-arrow
+    - text: View demo
+      link: /started/live-demo/
+      variant: secondary
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import '@styles/home.css';
 
 ## Features
 
-<CardGrid stagger>
-  <Card title="Two languajes" icon="seti:javascript">
-    Available like native Web Component and Lit Component.
+<CardGrid>
+  <Card title="Native JavaScript and Lit" icon="puzzle">
+    Choose a native Web Component or a Lit implementation. Both use the same HTML tag and attributes.
+  </Card>
+  <Card title="Three variants" icon="list-format">
+    Show the status [inline](/variants/inline/), as a compact [badge](/variants/badge/), or in a detailed
+    [card](/variants/card/).
+  </Card>
+  <Card title="Browser support" icon="laptop">
+    Baseline status comes from [WebStatus.dev](https://webstatus.dev/). The `card` variant also displays
+    browser versions when available.
+  </Card>
+  <Card title="Customization" icon="setting">
+    Use [attributes](/reference/attributes/) to configure the component and
+    [CSS](/reference/styling/) to match your site's design.
   </Card>
 </CardGrid>
