@@ -6,7 +6,6 @@ description: Muestra el estado Baseline en una insignia compacta junto al nombre
 import { Code, LinkCard } from '@astrojs/starlight/components';
 import SjrBaselineBadge from '@components/sjr-baseline/SjrBaselineBadge.astro';
 import '@styles/badge-example.css';
-import '@styles/rounded-code.css';
 
 export const badgeExample = `<p>
   <strong>Borders</strong>
@@ -25,7 +24,7 @@ Usa `badge` cuando el nombre de la funcionalidad ya esté visible. Puedes coloca
   <strong>Borders</strong> <SjrBaselineBadge />
 </p>
 
-<Code class="rounded-code" code={badgeExample} lang="html" wrap />
+<Code code={badgeExample} lang="html" wrap />
 
 ## Qué muestra
 
@@ -38,7 +37,7 @@ Si cambias `feature-id`, actualiza también el nombre que acompaña a la insigni
 
 Usa la propiedad CSS `--sjr-baseline-badge-padding` para ajustar el relleno interior de la insignia. Este ejemplo reduce el espacio vertical y horizontal.
 
-<Code class="rounded-code" code={paddingExample} lang="css" wrap />
+<Code code={paddingExample} lang="css" wrap />
 
 <LinkCard title="Atributos del componente" href="/es/reference/attributes/" />
 

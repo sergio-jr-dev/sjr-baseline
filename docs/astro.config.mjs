@@ -10,6 +10,9 @@ export default defineConfig({
   },
   integrations: [
     starlight({
+      expressiveCode: {
+        styleOverrides: { borderRadius: '0.5rem' },
+      },
       plugins: [starlightThemeGalaxy()],
       title: 'sjr-baseline',
       locales: {

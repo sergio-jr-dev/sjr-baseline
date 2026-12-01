@@ -1,0 +1,457 @@
+---
+title: Styling
+description: Customize sjr-baseline with CSS custom properties and the parts exposed by each variant.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import '@styles/styling-reference.css';
+
+export const propertiesExample = `sjr-baseline {
+  --sjr-baseline-background: light-dark(#eef4ff, #233047);
+  --sjr-baseline-radius: 0.75rem;
+}`;
+
+export const partsExample = `sjr-baseline[variant="card"]::part(browser-chip) {
+  border: 1px solid currentColor;
+}`;
+
+## CSS custom properties
+
+Set custom properties on `<sjr-baseline>` or an ancestor to apply them to multiple components. The native and Lit implementations use the same stylesheet.
+
+<Code code={propertiesExample} lang="css" wrap />
+
+Light and dark values follow the applicable `color-scheme`. Each property lists its default when related properties are left unset.
+
+### Status colors
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-widely-color`</dt>
+    <dd>Widely available</dd>
+    <dd>
+      <strong>Default</strong> `#1ea446`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-newly-color`</dt>
+    <dd>Newly available</dd>
+    <dd>
+      <strong>Default</strong> `#1b6ef3`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-limited-color`</dt>
+    <dd>Limited availability</dd>
+    <dd>
+      <strong>Default</strong> `#f09409`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-unknown-color`</dt>
+    <dd>Unknown status or a message without a Baseline status</dd>
+    <dd>
+      <strong>Default</strong> `#576676` in light mode and `#a9b5c6` in dark mode
+    </dd>
+  </div>
+</dl>
+
+These properties control CSS accents such as the dot, shadows, and blended backgrounds. The three Baseline status SVGs use the fills defined in their files.
+
+### Shared styles
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-color`</dt>
+    <dd>Text color</dd>
+    <dd>
+      <strong>Default</strong> `#17212e` in light mode and `#e7edf6` in dark mode
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-background`</dt>
+    <dd>Container background. In `card`, `--sjr-baseline-card-background` takes precedence.</dd>
+    <dd>
+      <strong>Default</strong> `#f6f8fb` in light mode and `#1c2430` in dark mode. In `card`, this
+      surface is blended with 12% of the status color.
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-background-hover`</dt>
+    <dd>Hover background of `inline` and links inside `card`.</dd>
+    <dd>
+      <strong>Default</strong> In `inline`, the custom background or `#d2d6dc` in light mode and
+      `#293445` in dark mode. In `card`, the chip background is blended with 16% of the status
+      color.
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-focus-color`</dt>
+    <dd>Focus outline of links in `inline` and `card`.</dd>
+    <dd>
+      <strong>Default</strong> `#2155a7` in light mode and `#9ab8ff` in dark mode
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-family`</dt>
+    <dd>Font family</dd>
+    <dd>
+      <strong>Default</strong> Inherited
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-size`</dt>
+    <dd>Base font size</dd>
+    <dd>
+      <strong>Default</strong> Inherited in `inline`, `0.875rem` in `badge`, and `1.125rem` in
+      `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-weight`</dt>
+    <dd>
+      General font weight, also used as a fallback for the feature name, `badge`, and `card` chips.
+    </dd>
+    <dd>
+      <strong>Default</strong> `inline` text inherits its weight. The `inline` name and `badge` use
+      `650`, the `card` name uses `750`, and `card` chips use `650`.
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-line-height`</dt>
+    <dd>Line height</dd>
+    <dd>
+      <strong>Default</strong> `1` in `inline` and `badge`, `1.25` in `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-gap`</dt>
+    <dd>Spacing between items</dd>
+    <dd>
+      <strong>Default</strong> `0.5rem` in `inline` and `card`, `0.375rem` in `badge`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-padding`</dt>
+    <dd>Inner padding</dd>
+    <dd>
+      <strong>Default</strong> `0.85rem` in `inline` and `card`, `0.25rem 0.5rem` in `badge`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-radius`</dt>
+    <dd>General border radius, also used by the tooltip.</dd>
+    <dd>
+      <strong>Default</strong> `15px`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-radius`</dt>
+    <dd>
+      Container radius in `inline` and `badge`, and chip radius in `card` when
+      `--sjr-baseline-card-chip-radius` is omitted.
+    </dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-radius`
+    </dd>
+  </div>
+</dl>
+
+### Feature name, dot, and status text
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-label-font-weight`</dt>
+    <dd>Feature name weight in `inline` and `card`.</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-font-weight` or `650` in `inline` and `750` in `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-indicator-size`</dt>
+    <dd>Dot size in `inline` and in the `card` status badge.</dd>
+    <dd>
+      <strong>Default</strong> `0.7rem` in `inline` and `0.5rem` in `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-indicator-ring-width`</dt>
+    <dd>Dot ring width in `inline` and `card`.</dd>
+    <dd>
+      <strong>Default</strong> `0.18rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-status-font-size`</dt>
+    <dd>
+      Status text size in `inline` when it is a link, and text size in the status badge and browser
+      chips in `card`.
+    </dd>
+    <dd>
+      <strong>Default</strong> `0.875em` in `inline` and `0.875rem` in `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-status-background`</dt>
+    <dd>Background of the status text in `inline` when it is a link.</dd>
+    <dd>
+      <strong>Default</strong> A blend of 12% of the status color with transparent
+    </dd>
+  </div>
+</dl>
+
+### The `badge` variant
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-badge-gap`</dt>
+    <dd>Spacing between the icon and the text</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-gap` or `0.375rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-padding`</dt>
+    <dd>Inner padding</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-padding` or `0.25rem 0.5rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-font-size`</dt>
+    <dd>Text size</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-font-size` or `0.875rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-font-weight`</dt>
+    <dd>Text weight</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-font-weight` or `650`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-icon-size`</dt>
+    <dd>Status icon width</dd>
+    <dd>
+      <strong>Default</strong> `1.2rem`
+    </dd>
+  </div>
+</dl>
+
+### The `card` variant
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-card-background`</dt>
+    <dd>Card background</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-background` or the surface blended with 12% of the
+      status color
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-padding`</dt>
+    <dd>Inner padding</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-padding` or `0.85rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-gap`</dt>
+    <dd>Spacing between items in the card</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-gap` or `0.5rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-radius`</dt>
+    <dd>Outer card radius</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-radius`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-chip-background`</dt>
+    <dd>Status badge and browser chip background</dd>
+    <dd>
+      <strong>Default</strong> Surface blended with 5% of the status color
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-chip-radius`</dt>
+    <dd>Status badge and browser chip radius</dd>
+    <dd>
+      <strong>Default</strong> `--sjr-baseline-badge-radius` or `--sjr-baseline-radius`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-icon-size`</dt>
+    <dd>
+      Width of the Baseline icon in the header. The unknown status icon uses two thirds of this
+      value.
+    </dd>
+    <dd>
+      <strong>Default</strong> `2.75rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-browser-icon-size`</dt>
+    <dd>Browser logo width</dd>
+    <dd>
+      <strong>Default</strong> `1.25rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-version-icon-size`</dt>
+    <dd>Check icon width</dd>
+    <dd>
+      <strong>Default</strong> `1rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-version-icon-color`</dt>
+    <dd>Check icon color</dd>
+    <dd>
+      <strong>Default</strong> A blend of 75% of `--sjr-baseline-widely-color` with `currentColor`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-unknown-icon-size`</dt>
+    <dd>Unknown-version icon width</dd>
+    <dd>
+      <strong>Default</strong> `1rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-unknown-icon-color`</dt>
+    <dd>Unknown-version icon color</dd>
+    <dd>
+      <strong>Default</strong> A blend of 75% of the status color with `currentColor`
+    </dd>
+  </div>
+</dl>
+
+### The `card` tooltip
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-tooltip-background`</dt>
+    <dd>Tooltip background</dd>
+    <dd>
+      <strong>Default</strong> `#f6f8fb` in light mode and `#1c2430` in dark mode
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-tooltip-font-size`</dt>
+    <dd>Text size</dd>
+    <dd>
+      <strong>Default</strong> `0.875rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-tooltip-offset`</dt>
+    <dd>Distance from the link that opens the tooltip</dd>
+    <dd>
+      <strong>Default</strong> `0.25rem`
+    </dd>
+  </div>
+</dl>
+
+## Shadow DOM parts
+
+Use `::part()` to style an exposed internal element. This example adds a border to browser chips in `card`.
+
+<Code code={partsExample} lang="css" wrap />
+
+<dl class="styling-reference">
+  <div>
+    <dt>`container`</dt>
+    <dd>Main container</dd>
+    <dd>
+      <strong>Variants</strong> All
+    </dd>
+  </div>
+  <div>
+    <dt>`label`</dt>
+    <dd>Feature name</dd>
+    <dd>
+      <strong>Variants</strong> `inline`, `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`status`</dt>
+    <dd>Baseline status text or fallback message</dd>
+    <dd>
+      <strong>Variants</strong> All
+    </dd>
+  </div>
+  <div>
+    <dt>`indicator`</dt>
+    <dd>Dot in `inline`, icon in `badge`, and header icon and dot in `card`</dd>
+    <dd>
+      <strong>Variants</strong> All
+    </dd>
+  </div>
+  <div>
+    <dt>`baseline-badge`</dt>
+    <dd>Badge containing the Baseline status</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-list`</dt>
+    <dd>Browser list</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-chip`</dt>
+    <dd>Link for each browser</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-icon`</dt>
+    <dd>Browser logo</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-version`</dt>
+    <dd>Container for the version number or icon</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`version-icon`</dt>
+    <dd>Check icon with `browser-version="icon"` and a recorded version</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`unknown-icon`</dt>
+    <dd>Icon shown when the version number is missing</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`tooltip`</dt>
+    <dd>Tooltip for the status or browser support details</dd>
+    <dd>
+      <strong>Variants</strong> `card`
+    </dd>
+  </div>
+</dl>
+
+The browser list and chips appear when WebStatus returns the feature entry. The `tooltip` styles apply to the popover in browsers with support for the Popover API and CSS Anchor Positioning.
+
+[Component attributes](/reference/attributes/) · [Live demo](/started/live-demo/)

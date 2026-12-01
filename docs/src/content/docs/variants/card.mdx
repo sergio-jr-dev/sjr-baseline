@@ -5,7 +5,6 @@ description: Show a feature's Baseline status and its browser support.
 
 import { Code, LinkCard } from '@astrojs/starlight/components';
 import SjrBaselineCard from '@components/sjr-baseline/SjrBaselineCard.astro';
-import '@styles/rounded-code.css';
 
 export const cardExample = `<sjr-baseline feature-id="borders" variant="card"></sjr-baseline>`;
 
@@ -25,7 +24,7 @@ Use the `card` variant on a feature page or in a lab to show its Baseline status
 
 <SjrBaselineCard />
 
-<Code class="rounded-code" code={cardExample} lang="html" wrap />
+<Code code={cardExample} lang="html" wrap />
 
 ## What it shows
 
@@ -43,11 +42,11 @@ Change `feature-id` to choose which feature to show. Use `lang="es"` or `lang="e
 
 The card shows desktop version numbers by default. Add `browser-version="icon"` to show a check icon in place of each number when a version is recorded. In both modes, a warning icon indicates a missing version number.
 
-<Code class="rounded-code" code={iconExample} lang="html" wrap />
+<Code code={iconExample} lang="html" wrap />
 
 Use the `--sjr-baseline-card-gap` CSS property to adjust the spacing between items in the card.
 
-<Code class="rounded-code" code={gapExample} lang="css" wrap />
+<Code code={gapExample} lang="css" wrap />
 
 <LinkCard title="Component attributes" href="/reference/attributes/" />
 

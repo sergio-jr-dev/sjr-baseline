@@ -5,7 +5,6 @@ description: Show a feature's name and Baseline status within a line of text.
 
 import { Code, LinkCard } from '@astrojs/starlight/components';
 import SjrBaselineInline from '@components/sjr-baseline/SjrBaselineInline.astro';
-import '@styles/rounded-code.css';
 
 export const inlineExample = `<p>
   Use <sjr-baseline feature-id="borders"></sjr-baseline> to define the edges of an element in CSS.
@@ -23,7 +22,7 @@ Use the `inline` variant to show a feature's Baseline status in a guide or artic
   Use <SjrBaselineInline /> to define the edges of an element in CSS.
 </p>
 
-<Code class="rounded-code" code={inlineExample} lang="html" wrap />
+<Code code={inlineExample} lang="html" wrap />
 
 ## What it shows
 
@@ -39,7 +38,7 @@ Change `feature-id` to choose which feature to show. Use `lang="es"` or `lang="e
 
 Use the `--sjr-baseline-gap` CSS property to adjust the spacing between the dot, the name, and the status.
 
-<Code class="rounded-code" code={gapExample} lang="css" />
+<Code code={gapExample} lang="css" />
 
 <LinkCard title="Component attributes" href="/reference/attributes/" />
 

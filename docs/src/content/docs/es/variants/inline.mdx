@@ -5,7 +5,6 @@ description: Muestra el nombre y el estado Baseline de una funcionalidad dentro 
 
 import { Code, LinkCard } from '@astrojs/starlight/components';
 import SjrBaselineInline from '@components/sjr-baseline/SjrBaselineInline.astro';
-import '@styles/rounded-code.css';
 
 export const inlineExample = `<p>
   Usa <sjr-baseline feature-id="borders"></sjr-baseline> para delimitar un elemento en CSS.
@@ -23,7 +22,7 @@ Usa `inline` para mostrar el estado Baseline de una funcionalidad dentro de una 
   Usa <SjrBaselineInline /> para delimitar un elemento en CSS.
 </p>
 
-<Code class="rounded-code" code={inlineExample} lang="html" wrap />
+<Code code={inlineExample} lang="html" wrap />
 
 ## Qué muestra
 
@@ -39,7 +38,7 @@ Cambia `feature-id` para elegir la funcionalidad que quieres mostrar. Puedes usa
 
 Con la propiedad CSS `--sjr-baseline-gap` puedes ajustar el espacio entre el punto, el nombre y el estado.
 
-<Code class="rounded-code" code={gapExample} lang="css" />
+<Code code={gapExample} lang="css" />
 
 <LinkCard title="Atributos del componente" href="/es/reference/attributes/" />
 

@@ -1,0 +1,460 @@
+---
+title: Personalizar
+description: Personaliza sjr-baseline con propiedades CSS y las partes expuestas por cada variante.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import '@styles/styling-reference.css';
+
+export const propertiesExample = `sjr-baseline {
+  --sjr-baseline-background: light-dark(#eef4ff, #233047);
+  --sjr-baseline-radius: 0.75rem;
+}`;
+
+export const partsExample = `sjr-baseline[variant="card"]::part(browser-chip) {
+  border: 1px solid currentColor;
+}`;
+
+## Propiedades CSS
+
+Define las propiedades personalizadas en `<sjr-baseline>` o en un ancestro para aplicarlas a varios componentes. Las implementaciones nativa y Lit usan la misma hoja de estilos.
+
+<Code code={propertiesExample} lang="css" wrap />
+
+Los valores claro y oscuro siguen el `color-scheme` aplicable. Cada propiedad indica el valor que se usa cuando las propiedades relacionadas se dejan sin definir.
+
+### Colores de estado
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-widely-color`</dt>
+    <dd>Ampliamente disponible</dd>
+    <dd>
+      <strong>Por defecto</strong> `#1ea446`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-newly-color`</dt>
+    <dd>Recientemente disponible</dd>
+    <dd>
+      <strong>Por defecto</strong> `#1b6ef3`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-limited-color`</dt>
+    <dd>Disponibilidad limitada</dd>
+    <dd>
+      <strong>Por defecto</strong> `#f09409`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-unknown-color`</dt>
+    <dd>Estado desconocido o mensaje sin estado Baseline</dd>
+    <dd>
+      <strong>Por defecto</strong> `#576676` en claro y `#a9b5c6` en oscuro
+    </dd>
+  </div>
+</dl>
+
+Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezclas de fondo. Los SVG de los tres estados Baseline usan los rellenos definidos en sus archivos.
+
+### Estilos compartidos
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-color`</dt>
+    <dd>Color del texto</dd>
+    <dd>
+      <strong>Por defecto</strong> `#17212e` en claro y `#e7edf6` en oscuro
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-background`</dt>
+    <dd>Fondo del contenedor. En `card`, tiene prioridad `--sjr-baseline-card-background`.</dd>
+    <dd>
+      <strong>Por defecto</strong> `#f6f8fb` en claro y `#1c2430` en oscuro. En `card`, esa
+      superficie se mezcla con un 12 % del color de estado.
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-background-hover`</dt>
+    <dd>Fondo de `inline` y de los enlaces dentro de `card` al pasar el puntero.</dd>
+    <dd>
+      <strong>Por defecto</strong> En `inline`, el fondo personalizado o `#d2d6dc` en claro y
+      `#293445` en oscuro. En `card`, el fondo del indicador se mezcla con un 16 % del color de
+      estado.
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-focus-color`</dt>
+    <dd>Borde de foco de los enlaces de `inline` y `card`.</dd>
+    <dd>
+      <strong>Por defecto</strong> `#2155a7` en claro y `#9ab8ff` en oscuro
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-family`</dt>
+    <dd>Familia tipográfica</dd>
+    <dd>
+      <strong>Por defecto</strong> Heredada
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-size`</dt>
+    <dd>Tamaño de texto base</dd>
+    <dd>
+      <strong>Por defecto</strong> Heredado en `inline`, `0.875rem` en `badge` y `1.125rem` en
+      `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-font-weight`</dt>
+    <dd>
+      Peso tipográfico general que también sirve de reserva para el nombre, `badge` y los
+      indicadores de `card`.
+    </dd>
+    <dd>
+      <strong>Por defecto</strong> Texto de `inline` heredado, nombre de `inline` e insignia `650`,
+      nombre de `card` `750` e indicadores de `card` `650`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-line-height`</dt>
+    <dd>Altura de línea</dd>
+    <dd>
+      <strong>Por defecto</strong> `1` en `inline` y `badge`, `1.25` en `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-gap`</dt>
+    <dd>Separación de los elementos</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.5rem` en `inline` y `card`, `0.375rem` en `badge`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-padding`</dt>
+    <dd>Relleno interior</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.85rem` en `inline` y `card`, `0.25rem 0.5rem` en `badge`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-radius`</dt>
+    <dd>Radio general, también usado por el mensaje emergente.</dd>
+    <dd>
+      <strong>Por defecto</strong> `15px`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-radius`</dt>
+    <dd>
+      Radio del contenedor en `inline` y `badge`, y de los indicadores de `card` cuando se omite
+      `--sjr-baseline-card-chip-radius`.
+    </dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-radius`
+    </dd>
+  </div>
+</dl>
+
+### Nombre, punto y texto de estado
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-label-font-weight`</dt>
+    <dd>Peso del nombre en `inline` y `card`.</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-font-weight` o `650` en `inline` y `750` en
+      `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-indicator-size`</dt>
+    <dd>Tamaño del punto en `inline` y en la insignia de estado de `card`.</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.7rem` en `inline` y `0.5rem` en `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-indicator-ring-width`</dt>
+    <dd>Grosor del halo del punto en `inline` y `card`.</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.18rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-status-font-size`</dt>
+    <dd>
+      Tamaño del texto de estado en `inline` cuando es un enlace, y de la insignia y los indicadores
+      de navegador en `card`.
+    </dd>
+    <dd>
+      <strong>Por defecto</strong> `0.875em` en `inline` y `0.875rem` en `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-status-background`</dt>
+    <dd>Fondo del texto de estado en `inline` cuando es un enlace.</dd>
+    <dd>
+      <strong>Por defecto</strong> Mezcla de un 12 % del color de estado con transparente
+    </dd>
+  </div>
+</dl>
+
+### Variante `badge`
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-badge-gap`</dt>
+    <dd>Separación entre icono y texto</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-gap` o `0.375rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-padding`</dt>
+    <dd>Relleno interior</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-padding` o `0.25rem 0.5rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-font-size`</dt>
+    <dd>Tamaño del texto</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-font-size` o `0.875rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-font-weight`</dt>
+    <dd>Peso del texto</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-font-weight` o `650`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-badge-icon-size`</dt>
+    <dd>Ancho del icono de estado</dd>
+    <dd>
+      <strong>Por defecto</strong> `1.2rem`
+    </dd>
+  </div>
+</dl>
+
+### Variante `card`
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-card-background`</dt>
+    <dd>Fondo de la tarjeta</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-background` o la superficie con un 12 % del color
+      de estado
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-padding`</dt>
+    <dd>Relleno interior</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-padding` o `0.85rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-gap`</dt>
+    <dd>Separación entre los elementos de la tarjeta</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-gap` o `0.5rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-radius`</dt>
+    <dd>Radio exterior de la tarjeta</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-radius`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-chip-background`</dt>
+    <dd>Fondo de la insignia de estado y de los indicadores de navegador</dd>
+    <dd>
+      <strong>Por defecto</strong> Superficie con un 5 % del color de estado
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-chip-radius`</dt>
+    <dd>Radio de la insignia de estado y de los indicadores de navegador</dd>
+    <dd>
+      <strong>Por defecto</strong> `--sjr-baseline-badge-radius` o `--sjr-baseline-radius`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-icon-size`</dt>
+    <dd>
+      Ancho del icono Baseline del encabezado. El icono de estado desconocido usa dos tercios de
+      este valor.
+    </dd>
+    <dd>
+      <strong>Por defecto</strong> `2.75rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-browser-icon-size`</dt>
+    <dd>Ancho del logotipo del navegador</dd>
+    <dd>
+      <strong>Por defecto</strong> `1.25rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-version-icon-size`</dt>
+    <dd>Ancho del icono de confirmación</dd>
+    <dd>
+      <strong>Por defecto</strong> `1rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-version-icon-color`</dt>
+    <dd>Color del icono de confirmación</dd>
+    <dd>
+      <strong>Por defecto</strong> Mezcla de un 75 % de `--sjr-baseline-widely-color` con
+      `currentColor`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-unknown-icon-size`</dt>
+    <dd>Ancho del icono de versión desconocida</dd>
+    <dd>
+      <strong>Por defecto</strong> `1rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-card-unknown-icon-color`</dt>
+    <dd>Color del icono de versión desconocida</dd>
+    <dd>
+      <strong>Por defecto</strong> Mezcla de un 75 % del color de estado con `currentColor`
+    </dd>
+  </div>
+</dl>
+
+### Mensaje emergente de `card`
+
+<dl class="styling-reference">
+  <div>
+    <dt>`--sjr-baseline-tooltip-background`</dt>
+    <dd>Fondo del mensaje emergente</dd>
+    <dd>
+      <strong>Por defecto</strong> `#f6f8fb` en claro y `#1c2430` en oscuro
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-tooltip-font-size`</dt>
+    <dd>Tamaño de texto</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.875rem`
+    </dd>
+  </div>
+  <div>
+    <dt>`--sjr-baseline-tooltip-offset`</dt>
+    <dd>Separación respecto al enlace que lo abre</dd>
+    <dd>
+      <strong>Por defecto</strong> `0.25rem`
+    </dd>
+  </div>
+</dl>
+
+## Partes de Shadow DOM
+
+Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo añade un borde a los indicadores de navegador de `card`.
+
+<Code code={partsExample} lang="css" wrap />
+
+<dl class="styling-reference">
+  <div>
+    <dt>`container`</dt>
+    <dd>Contenedor principal</dd>
+    <dd>
+      <strong>Variantes</strong> Todas
+    </dd>
+  </div>
+  <div>
+    <dt>`label`</dt>
+    <dd>Nombre de la funcionalidad</dd>
+    <dd>
+      <strong>Variantes</strong> `inline`, `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`status`</dt>
+    <dd>Texto de estado Baseline o mensaje alternativo</dd>
+    <dd>
+      <strong>Variantes</strong> Todas
+    </dd>
+  </div>
+  <div>
+    <dt>`indicator`</dt>
+    <dd>Punto en `inline`, icono en `badge`, e icono del encabezado y punto en `card`</dd>
+    <dd>
+      <strong>Variantes</strong> Todas
+    </dd>
+  </div>
+  <div>
+    <dt>`baseline-badge`</dt>
+    <dd>Insignia con el estado Baseline</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-list`</dt>
+    <dd>Lista de navegadores</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-chip`</dt>
+    <dd>Enlace de cada navegador</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-icon`</dt>
+    <dd>Logotipo del navegador</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`browser-version`</dt>
+    <dd>Contenedor del número o icono de versión</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`version-icon`</dt>
+    <dd>Icono de confirmación con `browser-version="icon"` y una versión registrada</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`unknown-icon`</dt>
+    <dd>Icono que aparece cuando falta el número de versión</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+  <div>
+    <dt>`tooltip`</dt>
+    <dd>Mensaje emergente del estado o de la compatibilidad por navegador</dd>
+    <dd>
+      <strong>Variantes</strong> `card`
+    </dd>
+  </div>
+</dl>
+
+La lista y los indicadores de navegador aparecen cuando WebStatus devuelve la ficha de la funcionalidad. El estilo de `tooltip` se aplica al mensaje emergente en navegadores con soporte para Popover API y CSS Anchor Positioning.
+
+[Atributos del componente](/es/reference/attributes/) · [Demo](/es/started/live-demo/)
