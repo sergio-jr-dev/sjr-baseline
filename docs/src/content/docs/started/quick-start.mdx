@@ -1,0 +1,87 @@
+---
+title: Quick start
+description: Get started with the sjr-baseline component.
+---
+
+import { Tabs, TabItem, Code, LinkCard, Steps } from '@astrojs/starlight/components';
+import SjrBaselineInline from '@components/SjrBaselineInline.astro';
+
+export const instalPnpm = 'pnpm add sjr-baseline';
+export const instalNpm = 'npm install sjr-baseline';
+export const instalYarn = 'yarn add sjr-baseline';
+export const importJsCode = `import 'sjr-baseline';`;
+export const importLitCode = `import 'sjr-baseline/lit';`;
+export const useComponent = `<sjr-baseline feature-id="borders"></sjr-baseline>`;
+
+sjr-baseline is a web component built from scratch to improve the design of the original [baseline-status](https://github.com/web-platform-dx/baseline-status) component and adapt it to the needs of [BaselineLab](https://baselinelab.dev).
+
+It comes in two implementations, one written in plain JavaScript and one built with Lit.
+
+The component offers several variants and a range of customization options so you can adapt it to your project.
+
+## Installation
+
+<Steps>
+
+1. Install the dependency.
+
+   <Tabs>
+     <TabItem label="pnpm">
+       <Code code={instalPnpm} lang="bash" />
+     </TabItem>
+     <TabItem label="npm">
+       <Code code={instalNpm} lang="bash" />
+     </TabItem>
+     <TabItem label="Yarn">
+       <Code code={instalYarn} lang="bash" />
+     </TabItem>
+   </Tabs>
+
+2. Import the component in the file where you want to use it.
+
+   Choose the implementation that suits your needs. Both offer the same features and appearance.
+
+   <Tabs>
+     <TabItem label="Native">
+       <Code code={importJsCode} lang="js" />
+     </TabItem>
+     <TabItem label="Lit">
+       <Code code={importLitCode} lang="js" />
+     </TabItem>
+   </Tabs>
+
+</Steps>
+
+Use the same HTML and attributes with either implementation.
+
+## Compatibility
+
+`<sjr-baseline>` uses Custom Elements and Shadow DOM. You can use it with HTML and JavaScript or integrate it into a framework that supports custom elements. In projects with server-side rendering (SSR), import the module on the client to register the element. Visit [Custom Elements Everywhere](https://custom-elements-everywhere.com/) for test results by framework and version.
+
+The component's appearance also depends on the browser's CSS support. It uses `light-dark()` to adapt its colors to the light or dark theme and `corner-shape` for its corner styling where supported.
+
+## Usage
+
+Use it like any other HTML element.
+
+Set the required `feature-id` attribute to the ID of the feature whose Baseline status you want to show. You can look up feature IDs on [WebStatus](https://webstatus.dev/).
+
+<Code code={useComponent} lang="html" />
+
+## Default variant
+
+The component displays the `inline` variant by default. It follows your page's `color-scheme` for its light or dark appearance and the `lang` attribute on `<html>` to choose between English and Spanish.
+
+<SjrBaselineInline />
+
+## Customization
+
+The component currently offers three variants. Try them all to see which one fits your project.
+
+You can explicitly set the language to English or Spanish and adjust other options through attributes.
+
+<LinkCard title="Customize with attributes" href="/reference/attributes/" />
+
+You can also customize the styles with your own CSS.
+
+<LinkCard title="Customize with CSS" href="/reference/styling/" />
