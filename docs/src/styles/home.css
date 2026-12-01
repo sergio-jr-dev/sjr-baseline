@@ -1,30 +1,75 @@
 [data-has-hero] .hero {
-  min-height: min(65svh, 32rem);
-
   > .hero-html {
-    order: 2;
     width: min(100%, 27rem);
 
     > img {
-      display: block;
       width: 100%;
+      height: auto;
     }
   }
 
-  @media (width < 72rem) {
-    min-height: auto;
-    padding-block: clamp(2.5rem, 8vi, 4.5rem);
+  @media (width < 50rem) {
+    gap: 1.75rem;
+    padding-block: 1.5rem 2rem;
+
+    > .hero-html {
+      order: 2;
+    }
   }
 
-  @media (width < 50rem) {
-    padding-inline: 0;
+  @media (width >= 50rem) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
 }
 
 [data-has-hero] .sl-markdown-content .card-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
+  .card {
+    --sl-card-border: var(--sl-color-hairline-light);
+    --sl-card-bg: var(--sl-color-accent-low);
+    background-color: var(--sl-color-bg-nav);
+    border-radius: 0.75rem;
+
+    .icon {
+      color: var(--sl-color-text-accent);
+    }
+  }
+
   @media (width < 44rem) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (width < 50rem) {
+  [data-has-hero] .header {
+    gap: 0.5rem;
+
+    .right-group {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .social-icons {
+      display: none;
+    }
+
+    :is(starlight-theme-select, starlight-lang-select) {
+      select {
+        width: 2rem;
+        margin-inline: 0;
+        padding-inline: 0;
+        color: transparent;
+      }
+
+      .label-icon {
+        inset-inline: 0;
+        justify-content: center;
+      }
+
+      .caret {
+        display: none;
+      }
+    }
   }
 }

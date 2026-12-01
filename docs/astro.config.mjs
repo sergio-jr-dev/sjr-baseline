@@ -1,7 +1,6 @@
 // @ts-check
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import starlightThemeGalaxy from 'starlight-theme-galaxy';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,10 +9,10 @@ export default defineConfig({
   },
   integrations: [
     starlight({
+      customCss: ['./src/styles/theme.css'],
       expressiveCode: {
         styleOverrides: { borderRadius: '0.5rem' },
       },
-      plugins: [starlightThemeGalaxy()],
       title: 'sjr-baseline',
       locales: {
         root: {
