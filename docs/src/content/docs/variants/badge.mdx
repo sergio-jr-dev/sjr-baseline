@@ -1,0 +1,47 @@
+---
+title: Badge
+description: Show a compact Baseline badge next to a feature's name.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineBadge from '@components/sjr-baseline/SjrBaselineBadge.astro';
+import '@styles/badge-example.css';
+import '@styles/rounded-code.css';
+
+export const badgeExample = `<p>
+  <strong>Borders</strong>
+  <sjr-baseline feature-id="borders" variant="badge"></sjr-baseline>
+</p>`;
+
+export const paddingExample = `sjr-baseline[variant="badge"] {
+  --sjr-baseline-badge-padding: 0.125rem 0.375rem;
+}`;
+
+Use the `badge` variant when the feature name is already visible. You can place the badge next to a card title or alongside each item in a favorites list.
+
+## Example
+
+<p class="badge-example">
+  <strong>Borders</strong> <SjrBaselineBadge />
+</p>
+
+<Code class="rounded-code" code={badgeExample} lang="html" wrap />
+
+## What it shows
+
+- An icon that represents the status.
+- The Baseline status in text.
+
+## Customization
+
+If you change `feature-id`, update the name next to the badge as well. Use `lang="es"` or `lang="en"` to set the language of the status text.
+
+Use the `--sjr-baseline-badge-padding` CSS property to adjust the padding inside the badge. This example reduces the vertical and horizontal padding.
+
+<Code class="rounded-code" code={paddingExample} lang="css" wrap />
+
+<LinkCard title="Component attributes" href="/reference/attributes/" />
+
+<LinkCard title="Customize with CSS" href="/reference/styling/" />
+
+<LinkCard title="Try badge in the live demo" href="/started/live-demo/" />

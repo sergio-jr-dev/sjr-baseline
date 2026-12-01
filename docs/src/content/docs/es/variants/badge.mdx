@@ -1,0 +1,47 @@
+---
+title: Badge
+description: Muestra el estado Baseline en una insignia compacta junto al nombre de una funcionalidad.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineBadge from '@components/sjr-baseline/SjrBaselineBadge.astro';
+import '@styles/badge-example.css';
+import '@styles/rounded-code.css';
+
+export const badgeExample = `<p>
+  <strong>Borders</strong>
+  <sjr-baseline feature-id="borders" variant="badge"></sjr-baseline>
+</p>`;
+
+export const paddingExample = `sjr-baseline[variant="badge"] {
+  --sjr-baseline-badge-padding: 0.125rem 0.375rem;
+}`;
+
+Usa `badge` cuando el nombre de la funcionalidad ya esté visible. Puedes colocar la insignia junto al título de una ficha o al lado de cada elemento de una lista de favoritos.
+
+## Ejemplo
+
+<p class="badge-example">
+  <strong>Borders</strong> <SjrBaselineBadge />
+</p>
+
+<Code class="rounded-code" code={badgeExample} lang="html" wrap />
+
+## Qué muestra
+
+- Un icono que representa el estado.
+- El estado Baseline en texto.
+
+## Personalización
+
+Si cambias `feature-id`, actualiza también el nombre que acompaña a la insignia. Puedes usar `lang="es"` o `lang="en"` para fijar el idioma del estado.
+
+Usa la propiedad CSS `--sjr-baseline-badge-padding` para ajustar el relleno interior de la insignia. Este ejemplo reduce el espacio vertical y horizontal.
+
+<Code class="rounded-code" code={paddingExample} lang="css" wrap />
+
+<LinkCard title="Atributos del componente" href="/es/reference/attributes/" />
+
+<LinkCard title="Personalización con CSS" href="/es/reference/styling/" />
+
+<LinkCard title="Prueba badge en la demo" href="/es/started/live-demo/" />
