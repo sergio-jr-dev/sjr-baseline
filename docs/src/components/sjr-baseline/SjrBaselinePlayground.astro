@@ -1,0 +1,218 @@
+---
+import { Code } from "@astrojs/starlight/components";
+
+interface Props {
+  locale?: "es" | "en";
+}
+
+const { locale = "es" } = Astro.props;
+
+const labels = {
+  es: {
+    feature: "Funcionalidad",
+    browserFormat: "Mostrar compatibilidad con",
+    versions: "Versiones",
+    icons: "Iconos",
+    code: "Código",
+    codeFor: "de",
+  },
+  en: {
+    feature: "Feature",
+    browserFormat: "Show browser support as",
+    versions: "Versions",
+    icons: "Icons",
+    code: "Code",
+    codeFor: "for",
+  },
+}[locale];
+
+const features = [
+  { id: "borders", name: "Borders" },
+  { id: "alpha", name: "alpha()" },
+  {
+    id: "container-anchor-position-queries",
+    name: "Anchor position container queries",
+  },
+  { id: "unknown", name: "Unknown" },
+];
+const defaultFeature = features[0];
+const variants = ["inline", "badge", "card"];
+---
+
+<div class="playground not-content" data-baseline-playground>
+  <label class="field">
+    {labels.feature}
+    <select data-feature disabled>
+      {features.map(({ id, name }) => (
+        <option value={id}>{name}</option>
+      ))}
+    </select>
+  </label>
+
+  <div class="examples">
+    {variants.map((variant) => (
+      <section class="example" data-example>
+        <h3>
+          <code>{variant}</code>
+        </h3>
+
+        {variant === "inline" && (
+          <p>
+            <sjr-baseline feature-id={defaultFeature.id} variant="inline" />
+          </p>
+        )}
+
+        {variant === "badge" && (
+          <sjr-baseline feature-id={defaultFeature.id} variant="badge" />
+        )}
+
+        {variant === "card" && (
+          <>
+            <label class="field">
+              {labels.browserFormat}
+              <select data-browser-format disabled>
+                <option value="versions">{labels.versions}</option>
+                <option value="icon">{labels.icons}</option>
+              </select>
+            </label>
+            <sjr-baseline feature-id={defaultFeature.id} variant="card" />
+          </>
+        )}
+
+        <span>
+          {labels.code}{" "}
+          <span class="sr-only">
+            {labels.codeFor} {variant}
+          </span>
+        </span>
+        {features.map(({ id }) =>
+          (variant === "card" ? ["versions", "icon"] : ["versions"]).map(
+            (format) => {
+              const browserVersion =
+                format === "icon" ? ' browser-version="icon"' : "";
+              return (
+                <div
+                  data-code-feature={id}
+                  data-code-format={format}
+                  hidden={id !== defaultFeature.id || format !== "versions"}
+                >
+                  <Code
+                    code={`<sjr-baseline feature-id="${id}" variant="${variant}"${browserVersion}></sjr-baseline>`}
+                    lang="html"
+                    wrap
+                  />
+                </div>
+              );
+            },
+          ),
+        )}
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import "sjr-baseline";
+
+  const playground = document.querySelector("[data-baseline-playground]");
+  const feature =
+    playground?.querySelector<HTMLSelectElement>("[data-feature]");
+
+  if (playground && feature) {
+    for (const example of playground.querySelectorAll("[data-example]")) {
+      const preview = example.querySelector("sjr-baseline");
+      const snippets = example.querySelectorAll<HTMLElement>(
+        "[data-code-feature]",
+      );
+      const format = example.querySelector<HTMLSelectElement>(
+        "[data-browser-format]",
+      );
+
+      if (!preview) continue;
+
+      const updateCode = () => {
+        const selectedFormat = format?.value ?? "versions";
+        for (const snippet of snippets) {
+          snippet.hidden =
+            snippet.dataset.codeFeature !== feature.value ||
+            snippet.dataset.codeFormat !== selectedFormat;
+        }
+      };
+
+      feature.addEventListener("change", () => {
+        if (format) format.disabled = feature.value === "unknown";
+
+        preview.setAttribute("feature-id", feature.value);
+        updateCode();
+      });
+
+      if (format) {
+        format.addEventListener("change", () => {
+          format.value === "icon"
+            ? preview.setAttribute("browser-version", "icon")
+            : preview.removeAttribute("browser-version");
+          updateCode();
+        });
+
+        format.disabled = feature.value === "unknown";
+      }
+    }
+
+    feature.disabled = false;
+  }
+</script>
+
+<style>
+  .playground,
+  .example {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.375rem;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    font-weight: 600;
+  }
+
+  select {
+    max-inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.375rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    font: inherit;
+
+    &:focus-visible {
+      outline: 2px solid var(--sl-color-text-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .examples {
+    display: grid;
+    gap: 1rem;
+
+    .example {
+      grid-template-rows: auto 1fr auto;
+      min-inline-size: 0;
+      padding: 1rem;
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: 0.625rem;
+      background: var(--sl-color-bg-sidebar);
+
+      h3 {
+        font-size: var(--sl-text-lg);
+      }
+
+      pre {
+        border-radius: 0.625rem;
+      }
+    }
+  }
+</style>
