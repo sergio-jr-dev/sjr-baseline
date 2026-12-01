@@ -1,0 +1,48 @@
+---
+title: Inline
+description: Show a feature's name and Baseline status within a line of text.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineInline from '@components/sjr-baseline/SjrBaselineInline.astro';
+import '@styles/rounded-code.css';
+
+export const inlineExample = `<p>
+  Use <sjr-baseline feature-id="borders"></sjr-baseline> to define the edges of an element in CSS.
+</p>`;
+
+export const gapExample = `sjr-baseline {
+  --sjr-baseline-gap: 0.75rem;
+}`;
+
+Use the `inline` variant to show a feature's Baseline status in a guide or article right where you mention it. It is the default variant of `<sjr-baseline>`, so you can omit the `variant` attribute.
+
+## Example
+
+<p>
+  Use <SjrBaselineInline /> to define the edges of an element in CSS.
+</p>
+
+<Code class="rounded-code" code={inlineExample} lang="html" wrap />
+
+## What it shows
+
+- A colored dot that indicates the status.
+- The feature name.
+- The Baseline status in text.
+
+When WebStatus finds the feature, the component links to the feature page and opens it in a new tab.
+
+## Customization
+
+Change `feature-id` to choose which feature to show. Use `lang="es"` or `lang="en"` to set the language of the status text.
+
+Use the `--sjr-baseline-gap` CSS property to adjust the spacing between the dot, the name, and the status.
+
+<Code class="rounded-code" code={gapExample} lang="css" />
+
+<LinkCard title="Component attributes" href="/reference/attributes/" />
+
+<LinkCard title="Customize with CSS" href="/reference/styling/" />
+
+<LinkCard title="Try inline in the live demo" href="/started/live-demo/" />
