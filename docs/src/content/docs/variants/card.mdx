@@ -1,0 +1,56 @@
+---
+title: Card
+description: Show a feature's Baseline status and its browser support.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineCard from '@components/sjr-baseline/SjrBaselineCard.astro';
+import '@styles/rounded-code.css';
+
+export const cardExample = `<sjr-baseline feature-id="borders" variant="card"></sjr-baseline>`;
+
+export const iconExample = `<sjr-baseline
+  feature-id="borders"
+  variant="card"
+  browser-version="icon"
+></sjr-baseline>`;
+
+export const gapExample = `sjr-baseline[variant="card"] {
+  --sjr-baseline-card-gap: 0.75rem;
+}`;
+
+Use the `card` variant on a feature page or in a lab to show its Baseline status and explain which browser versions support it.
+
+## Example
+
+<SjrBaselineCard />
+
+<Code class="rounded-code" code={cardExample} lang="html" wrap />
+
+## What it shows
+
+- The feature name and its Baseline status.
+- The Baseline year when WebStatus provides the date.
+- Support in the desktop versions of Chrome, Edge, Firefox, and Safari.
+
+Hover over a browser to see its support details, including Android for Chrome and Firefox, and iOS for Safari. In browsers that support the Popover API and CSS Anchor Positioning, you can also open these details by focusing the link with the keyboard.
+
+The links in the card open the feature page on WebStatus in a new tab.
+
+## Customization
+
+Change `feature-id` to choose which feature to show. Use `lang="es"` or `lang="en"` to set the language of the status and browser details.
+
+The card shows desktop version numbers by default. Add `browser-version="icon"` to show a check icon in place of each number when a version is recorded. In both modes, a warning icon indicates a missing version number.
+
+<Code class="rounded-code" code={iconExample} lang="html" wrap />
+
+Use the `--sjr-baseline-card-gap` CSS property to adjust the spacing between items in the card.
+
+<Code class="rounded-code" code={gapExample} lang="css" wrap />
+
+<LinkCard title="Component attributes" href="/reference/attributes/" />
+
+<LinkCard title="Customize with CSS" href="/reference/styling/" />
+
+<LinkCard title="Try card in the live demo" href="/started/live-demo/" />
