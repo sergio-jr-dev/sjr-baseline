@@ -1,0 +1,72 @@
+---
+title: Atributos
+description: Referencia de tipos, valores predeterminados y opciones de los atributos de sjr-baseline.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import '@styles/rounded-code.css';
+
+export const attributesExample = `<sjr-baseline
+  feature-id="borders"
+  variant="card"
+  lang="es"
+  browser-version="icon"
+></sjr-baseline>`;
+
+`<sjr-baseline>` acepta los mismos atributos en las implementaciones nativa y Lit.
+
+## Ejemplo
+
+<Code class="rounded-code" code={attributesExample} lang="html" wrap />
+
+## `feature-id`
+
+**Tipo:** `string`<br />
+**Por defecto:** Sin valor<br />
+**Disponible en:** Todas las variantes<br />
+**Obligatorio:** Para consultar el estado Baseline
+
+Indica qué funcionalidad se consulta. Usa el identificador que aparece al final de la URL de su ficha en WebStatus. Para los bordes en CSS, el identificador es `borders`. [Ficha de Borders en WebStatus](https://webstatus.dev/features/borders)
+
+- Si omites el atributo o lo dejas vacío, el componente muestra «Indica una funcionalidad».
+- Si WebStatus responde con un 404 para el identificador, muestra «Funcionalidad desconocida».
+
+## `variant`
+
+**Tipo:** `"inline" | "badge" | "card"`<br />
+**Por defecto:** `"inline"`<br />
+**Disponible en:** Todas las variantes
+
+Elige cómo presentar el estado Baseline.
+
+- [`inline`](/es/variants/inline/) muestra el nombre de la funcionalidad y su estado dentro del texto.
+- [`badge`](/es/variants/badge/) muestra el estado como una insignia compacta.
+- [`card`](/es/variants/card/) añade el detalle de compatibilidad por navegador.
+
+Un valor distinto de estas opciones activa `inline`.
+
+## `lang`
+
+**Tipo:** `string`<br />
+**Por defecto:** El atributo `lang` de `<html>`<br />
+**Disponible en:** Todas las variantes
+
+Selecciona el idioma de los mensajes del componente. El nombre de la funcionalidad lo proporciona WebStatus.
+
+- `"es"` para español.
+- `"en"` para inglés.
+
+También puedes usar etiquetas regionales como `es-ES` o `en-US`. El componente usa su propio `lang` cuando tiene un valor. Al omitirlo o dejarlo vacío, toma el de `<html>`. Si el idioma elegido no es compatible o falta en ambos sitios, se usa español.
+
+## `browser-version`
+
+**Tipo:** `"icon"`<br />
+**Por defecto:** Atributo omitido<br />
+**Disponible en:** [`card`](/es/variants/card/)
+
+Controla cómo se muestra la versión de escritorio de cada navegador.
+
+- Con el atributo omitido, se muestra el número de versión cuando WebStatus lo proporciona.
+- Con `"icon"`, un icono de confirmación sustituye al número de versión.
+
+En ambos modos, un icono de aviso indica que falta el número de versión.
