@@ -35,6 +35,7 @@ export default defineConfig({
         styleOverrides: { borderRadius: '0.5rem' },
       },
       title: 'sjr-baseline',
+      routeMiddleware: './src/social-metadata.ts',
       locales: {
         root: {
           label: 'English',
