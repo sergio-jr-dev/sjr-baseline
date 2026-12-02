@@ -1,0 +1,2 @@
+# Keep the Playwright license byte-for-byte identical to upstream.
+playwright/LICENSE.txt -text
