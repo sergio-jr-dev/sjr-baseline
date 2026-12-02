@@ -51,4 +51,6 @@ Use a branch from `main` and keep the change focused. Write commit messages in E
 
 In the pull request, explain the user-visible change, note the checks you ran, and include screenshots if the appearance changed. For a bug, include the smallest example that reproduces it. If browser support matters, include the browser and version you tested.
 
+GitHub Actions also builds the docs and checks the npm archive for pull requests into `main`. The [release guide](./RELEASE.md) explains the checks, the first publication, and later releases.
+
 Project code is licensed under [Apache-2.0](./LICENSE).
