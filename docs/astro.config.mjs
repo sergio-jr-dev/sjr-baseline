@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://sjr-baseline.vercel.app',
   experimental: {
     contentIntellisense: true,
   },
@@ -95,6 +96,11 @@ export default defineConfig({
               slug: 'reference/styling',
             },
           ],
+        },
+        {
+          label: 'Changelog',
+          translations: { es: 'Historial de cambios' },
+          slug: 'changelog',
         },
       ],
     }),
