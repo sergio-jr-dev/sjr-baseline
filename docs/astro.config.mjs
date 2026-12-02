@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from 'node:url';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
@@ -6,6 +7,25 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   experimental: {
     contentIntellisense: true,
+  },
+  vite: {
+    resolve: {
+      alias: [
+        {
+          // Use the workspace source so component changes are visible during docs development.
+          find: /^sjr-baseline$/,
+          replacement: fileURLToPath(
+            new URL('../packages/sjr-baseline/src/sjr-baseline.js', import.meta.url),
+          ),
+        },
+        {
+          find: /^sjr-baseline\/lit$/,
+          replacement: fileURLToPath(
+            new URL('../packages/sjr-baseline/src/sjr-baseline-lit.js', import.meta.url),
+          ),
+        },
+      ],
+    },
   },
   integrations: [
     starlight({

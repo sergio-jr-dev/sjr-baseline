@@ -16,6 +16,14 @@
   --_sjr-baseline-unknown-color: var(--sjr-baseline-unknown-color, light-dark(#576676, #a9b5c6));
 }
 
+:host([theme='light']) {
+  color-scheme: light;
+}
+
+:host([theme='dark']) {
+  color-scheme: dark;
+}
+
 :host([variant='card']) {
   display: block;
   container: sjr-baseline-card / inline-size;
