@@ -1,6 +1,6 @@
 ---
 title: Primeros pasos
-description: Primeros pasos con el componente sjr-baseline
+description: Aprende a usar el componente sjr-baseline.
 ---
 
 import { Tabs, TabItem, Code, LinkCard, Steps } from '@astrojs/starlight/components';
@@ -13,17 +13,17 @@ export const importJsCode = `import 'sjr-baseline';`;
 export const importLitCode = `import 'sjr-baseline/lit';`;
 export const useComponent = `<sjr-baseline feature-id="borders"></sjr-baseline>`;
 
-sjr-baseline es un Web Component contruido de cero tras la necesidad de mejorar el diseño del componente original [baseline-status](https://github.com/web-platform-dx/baseline-status) y adaptar el diseño a las necesidades surgidas en [BaselineLab](https://baselinelab.dev)
-
-Tendrás 2 implementaciones disponibles, con código de JavaScript nativo y código JavaScript de Lit.
-
-El componente cuenta con varias variantes y una gran personalización para que puedas adaptarlo de la mejor manera a cada proyecto.
+`<sjr-baseline>` muestra el estado Baseline y la compatibilidad con navegadores de las funcionalidades web. Se creó para [BaselineLab](https://baselinelab.dev) y está inspirado en el componente [baseline-status](https://github.com/web-platform-dx/baseline-status) de WebDX.
 
 ## Instalación
 
+:::note[Publicación en npm]
+Podrás instalar el paquete con estos comandos cuando se publique en npm. Ya puedes probar el componente en la [demo interactiva](/es/started/live-demo/).
+:::
+
 <Steps>
 
-1. Instala la dependencia:
+1. Instala la dependencia.
 
    <Tabs>
      <TabItem label="pnpm" icon="pnpm">
@@ -39,7 +39,7 @@ El componente cuenta con varias variantes y una gran personalización para que p
 
 2. Importa el componente en el archivo en el que vayas a usarlo.
 
-   Usa la versión que más se ajuste a tus necesidades. No hay ninguna diferencia entre funcionalidad o diseño.
+   Elige una implementación. Ambas registran la misma etiqueta `<sjr-baseline>` y usan el mismo HTML y los mismos atributos.
 
    <Tabs>
      <TabItem label="Nativo">
@@ -52,36 +52,34 @@ El componente cuenta con varias variantes y una gran personalización para que p
 
 </Steps>
 
-El resto de código a usar es exactamente el mismo independientemente de la implementación importada.
-
 ## Compatibilidad
 
 `<sjr-baseline>` usa Custom Elements y Shadow DOM. Puedes usarlo con HTML y JavaScript o integrarlo en un framework compatible con elementos personalizados. En proyectos con renderizado en servidor (SSR), importa el módulo en el cliente para registrar la etiqueta. [Consulta Custom Elements Everywhere](https://custom-elements-everywhere.com/) para ver las pruebas por framework y versión.
 
-La apariencia también depende del soporte CSS del navegador. El componente usa light-dark() para adaptar los colores al tema claro u oscuro y corner-shape para dar forma a las esquinas en los navegadores compatibles.
+Si usas el código fuente del repositorio, utiliza un empaquetador que admita importar SVG con `?raw`, como Vite.
+
+La apariencia también depende de la compatibilidad CSS del navegador. El componente usa `light-dark()` para adaptar los colores al tema claro u oscuro y `corner-shape` para dar forma a las esquinas en los navegadores compatibles.
 
 ## Uso
 
-Úsalo como cualquier etiqueta HTML.
-
-El componente tiene que llevar el atributo `feature-id` de manera obligatoria. En el hay que introducir el id de la funcionalidad sobre la cual quieres mostrar su estado baseline. Si no conoces el id puedes buscarlo en la [web oficial](https://webstatus.dev/).
+Indica en el atributo obligatorio `feature-id` el identificador de la funcionalidad cuyo estado Baseline quieras mostrar. Puedes buscar el identificador en [WebStatus](https://webstatus.dev/).
 
 <Code code={useComponent} lang="html" />
 
 ## Variante por defecto
 
-Al usar el componente de esta manera se mostrará la variante `inline` por defecto, en modo claro o modo oscuro según tú configuración de `color-scheme` y en español o en inglés según el idioma del atributo `lang` en tú HTML.
+El componente muestra la variante `inline` por defecto. El modo claro u oscuro sigue el `color-scheme` de la página y el atributo `lang` de `<html>` determina si se muestra en español o en inglés.
 
 <SjrBaselineInline />
 
 ## Personalización
 
-Actualmente el componente cuanta con tres variantes, no te conformes solo con la variante `inline`, explóraras todas.
+Prueba las tres variantes para elegir la que mejor encaje en tu proyecto.
 
-Si lo deseas también puedes forzar el idioma entre inglés o español, o realizar otras configuraciones permitidas.
+Puedes fijar el idioma en español o inglés y ajustar otras opciones mediante atributos.
 
 <LinkCard title="Personalización mediante atributos" href="/es/reference/attributes/" />
 
-O puedes modificar los estilos con tu propio CSS.
+También puedes personalizar los estilos con tu propio CSS.
 
 <LinkCard title="Personalización con CSS" href="/es/reference/styling/" />

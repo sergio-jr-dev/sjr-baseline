@@ -13,13 +13,13 @@ export const importJsCode = `import 'sjr-baseline';`;
 export const importLitCode = `import 'sjr-baseline/lit';`;
 export const useComponent = `<sjr-baseline feature-id="borders"></sjr-baseline>`;
 
-sjr-baseline is a web component built from scratch to improve the design of the original [baseline-status](https://github.com/web-platform-dx/baseline-status) component and adapt it to the needs of [BaselineLab](https://baselinelab.dev).
-
-It comes in two implementations, one written in plain JavaScript and one built with Lit.
-
-The component offers several variants and a range of customization options so you can adapt it to your project.
+`<sjr-baseline>` displays the Baseline status and browser support of web features. It was built for [BaselineLab](https://baselinelab.dev) and is inspired by the WebDX [baseline-status](https://github.com/web-platform-dx/baseline-status) component.
 
 ## Installation
+
+:::note[npm release]
+Use these commands once the package is published to npm. You can try the component now in the [live demo](/started/live-demo/).
+:::
 
 <Steps>
 
@@ -39,7 +39,7 @@ The component offers several variants and a range of customization options so yo
 
 2. Import the component in the file where you want to use it.
 
-   Choose the implementation that suits your needs. Both offer the same features and appearance.
+   Choose one implementation. Both register the same `<sjr-baseline>` tag and use the same HTML and attributes.
 
    <Tabs>
      <TabItem label="Native">
@@ -52,17 +52,15 @@ The component offers several variants and a range of customization options so yo
 
 </Steps>
 
-Use the same HTML and attributes with either implementation.
-
 ## Compatibility
 
 `<sjr-baseline>` uses Custom Elements and Shadow DOM. You can use it with HTML and JavaScript or integrate it into a framework that supports custom elements. In projects with server-side rendering (SSR), import the module on the client to register the element. Visit [Custom Elements Everywhere](https://custom-elements-everywhere.com/) for test results by framework and version.
 
+If you use the source directly from the repository, use a bundler that handles SVG imports with `?raw`, such as Vite.
+
 The component's appearance also depends on the browser's CSS support. It uses `light-dark()` to adapt its colors to the light or dark theme and `corner-shape` for its corner styling where supported.
 
 ## Usage
-
-Use it like any other HTML element.
 
 Set the required `feature-id` attribute to the ID of the feature whose Baseline status you want to show. You can look up feature IDs on [WebStatus](https://webstatus.dev/).
 
