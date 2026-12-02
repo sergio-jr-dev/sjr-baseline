@@ -10,6 +10,10 @@ const { locale = "es" } = Astro.props;
 const labels = {
   es: {
     feature: "Funcionalidad",
+    theme: "Tema del componente",
+    inheritedTheme: "Heredado",
+    lightTheme: "Claro",
+    darkTheme: "Oscuro",
     browserFormat: "Mostrar compatibilidad con",
     versions: "Versiones",
     icons: "Iconos",
@@ -18,6 +22,10 @@ const labels = {
   },
   en: {
     feature: "Feature",
+    theme: "Component theme",
+    inheritedTheme: "Inherited",
+    lightTheme: "Light",
+    darkTheme: "Dark",
     browserFormat: "Show browser support as",
     versions: "Versions",
     icons: "Icons",
@@ -36,21 +44,50 @@ const features = [
   { id: "unknown", name: "Unknown" },
 ];
 const defaultFeature = features[0];
+const themes = [
+  { value: "", label: labels.inheritedTheme },
+  { value: "light", label: labels.lightTheme },
+  { value: "dark", label: labels.darkTheme },
+];
 const variants = ["inline", "badge", "card"];
+const examples = variants.map((variant) => {
+  const formats = variant === "card" ? ["versions", "icon"] : ["versions"];
+  const snippets = features.flatMap(({ id }) =>
+    formats.flatMap((format) => {
+      const browserVersion = format === "icon" ? ' browser-version="icon"' : "";
+      return themes.map(({ value: theme }) => {
+        const themeAttribute = theme ? ` theme="${theme}"` : "";
+        const code = `<sjr-baseline feature-id="${id}" variant="${variant}"${themeAttribute}${browserVersion}></sjr-baseline>`;
+        return { id, format, theme, code };
+      });
+    }),
+  );
+  return { variant, snippets };
+});
 ---
 
 <div class="playground not-content" data-baseline-playground>
-  <label class="field">
-    {labels.feature}
-    <select data-feature disabled>
-      {features.map(({ id, name }) => (
-        <option value={id}>{name}</option>
-      ))}
-    </select>
-  </label>
+  <div class="controls">
+    <label class="field">
+      {labels.feature}
+      <select data-feature disabled>
+        {features.map(({ id, name }) => (
+          <option value={id}>{name}</option>
+        ))}
+      </select>
+    </label>
+    <label class="field">
+      {labels.theme}
+      <select data-component-theme disabled>
+        {themes.map(({ value, label }) => (
+          <option value={value}>{label}</option>
+        ))}
+      </select>
+    </label>
+  </div>
 
   <div class="examples">
-    {variants.map((variant) => (
+    {examples.map(({ variant, snippets }) => (
       <section class="example" data-example>
         <h3>
           <code>{variant}</code>
@@ -85,27 +122,16 @@ const variants = ["inline", "badge", "card"];
             {labels.codeFor} {variant}
           </span>
         </span>
-        {features.map(({ id }) =>
-          (variant === "card" ? ["versions", "icon"] : ["versions"]).map(
-            (format) => {
-              const browserVersion =
-                format === "icon" ? ' browser-version="icon"' : "";
-              return (
-                <div
-                  data-code-feature={id}
-                  data-code-format={format}
-                  hidden={id !== defaultFeature.id || format !== "versions"}
-                >
-                  <Code
-                    code={`<sjr-baseline feature-id="${id}" variant="${variant}"${browserVersion}></sjr-baseline>`}
-                    lang="html"
-                    wrap
-                  />
-                </div>
-              );
-            },
-          ),
-        )}
+        {snippets.map(({ id, format, theme, code }) => (
+          <div
+            data-code-feature={id}
+            data-code-format={format}
+            data-code-theme={theme}
+            hidden={id !== defaultFeature.id || format !== "versions" || theme !== ""}
+          >
+            <Code code={code} lang="html" wrap />
+          </div>
+        ))}
       </section>
     ))}
   </div>
@@ -117,8 +143,10 @@ const variants = ["inline", "badge", "card"];
   const playground = document.querySelector("[data-baseline-playground]");
   const feature =
     playground?.querySelector<HTMLSelectElement>("[data-feature]");
+  const theme =
+    playground?.querySelector<HTMLSelectElement>("[data-component-theme]");
 
-  if (playground && feature) {
+  if (playground && feature && theme) {
     for (const example of playground.querySelectorAll("[data-example]")) {
       const preview = example.querySelector("sjr-baseline");
       const snippets = example.querySelectorAll<HTMLElement>(
@@ -135,7 +163,8 @@ const variants = ["inline", "badge", "card"];
         for (const snippet of snippets) {
           snippet.hidden =
             snippet.dataset.codeFeature !== feature.value ||
-            snippet.dataset.codeFormat !== selectedFormat;
+            snippet.dataset.codeFormat !== selectedFormat ||
+            snippet.dataset.codeTheme !== theme.value;
         }
       };
 
@@ -143,6 +172,15 @@ const variants = ["inline", "badge", "card"];
         if (format) format.disabled = feature.value === "unknown";
 
         preview.setAttribute("feature-id", feature.value);
+        updateCode();
+      });
+
+      theme.addEventListener("change", () => {
+        if (theme.value) {
+          preview.setAttribute("theme", theme.value);
+        } else {
+          preview.removeAttribute("theme");
+        }
         updateCode();
       });
 
@@ -159,6 +197,7 @@ const variants = ["inline", "badge", "card"];
     }
 
     feature.disabled = false;
+    theme.disabled = false;
   }
 </script>
 
@@ -166,6 +205,13 @@ const variants = ["inline", "badge", "card"];
   .playground,
   .example {
     display: grid;
+    gap: 1rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
     gap: 1rem;
   }
 

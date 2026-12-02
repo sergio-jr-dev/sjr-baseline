@@ -1,10 +1,25 @@
 {
   "name": "sjr-baseline",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "A web component for displaying Baseline status and browser support for web features.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergio-jr-dev/sjr-baseline.git",
+    "directory": "packages/sjr-baseline"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "type": "module",
   "exports": {
-    ".": "./src/sjr-baseline.js",
-    "./lit": "./src/sjr-baseline-lit.js"
+    ".": "./dist/sjr-baseline.js",
+    "./lit": "./dist/sjr-baseline-lit.js"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "lit": "^3.3.3"

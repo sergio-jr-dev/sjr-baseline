@@ -9,6 +9,7 @@ export const attributesExample = `<sjr-baseline
   feature-id="borders"
   variant="card"
   lang="es"
+  theme="dark"
   browser-version="icon"
 ></sjr-baseline>`;
 
@@ -56,6 +57,14 @@ Selecciona el idioma de los mensajes del componente. El nombre de la funcionalid
 - `"en"` para inglés.
 
 También puedes usar etiquetas regionales como `es-ES` o `en-US`. El componente usa su propio `lang` cuando tiene un valor. Al omitirlo o dejarlo vacío, toma el de `<html>`. Si el idioma elegido no es compatible o falta en ambos sitios, se usa español.
+
+## `theme`
+
+**Tipo:** `"light" | "dark"`<br />
+**Por defecto:** El `color-scheme` heredado por CSS<br />
+**Disponible en:** Todas las variantes
+
+Usa `theme="light"` o `theme="dark"` para elegir el tema de esta instancia. Si omites el atributo, lo dejas vacío o usas otro valor, el componente hereda el `color-scheme` de su entorno. Puedes probar ambos valores en la [demo interactiva](/es/started/live-demo/).
 
 ## `browser-version`
 

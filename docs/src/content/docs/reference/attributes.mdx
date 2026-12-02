@@ -9,6 +9,7 @@ export const attributesExample = `<sjr-baseline
   feature-id="borders"
   variant="card"
   lang="en"
+  theme="dark"
   browser-version="icon"
 ></sjr-baseline>`;
 
@@ -56,6 +57,14 @@ Selects the language of the component's messages. WebStatus supplies the feature
 - `"en"` for English.
 
 You can also use regional tags such as `es-ES` or `en-US`. The component uses its own `lang` when it has a value. If you omit it or leave it empty, the component reads `lang` from `<html>`. It uses Spanish when the selected language is unsupported or neither attribute has a value.
+
+## `theme`
+
+**Type:** `"light" | "dark"`<br />
+**Default:** The inherited CSS `color-scheme`<br />
+**Available in:** All variants
+
+Set `theme="light"` or `theme="dark"` to choose a color scheme for this instance. If you omit the attribute, leave it empty, or use any other value, the component inherits the surrounding `color-scheme`. You can try both values in the [live demo](/started/live-demo/).
 
 ## `browser-version`
 
