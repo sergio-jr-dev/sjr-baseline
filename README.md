@@ -1,0 +1,44 @@
+# sjr-baseline
+
+`<sjr-baseline>` is a Web Component that shows the Baseline status and browser support of CSS, HTML, and JavaScript features. It uses data from WebStatus.dev and comes in three variants. Use `inline` within text, `badge` for a compact status, or `card` to see browser versions where available.
+
+[Documentation in English](https://sjr-baseline.vercel.app/) · [Documentación en español](https://sjr-baseline.vercel.app/es/) · [Live demo](https://sjr-baseline.vercel.app/started/live-demo/)
+
+![The three sjr-baseline variants. The card shows the Baseline status and browser versions for Borders.](./docs/public/images/baseline-preview-en-light.webp)
+
+## Quick start
+
+Install the package from npm.
+
+```sh
+npm install sjr-baseline
+```
+
+Import the component in your client-side JavaScript.
+
+```js
+import 'sjr-baseline';
+```
+
+```html
+<sjr-baseline feature-id="borders" variant="card"></sjr-baseline>
+```
+
+For Lit, use `import 'sjr-baseline/lit';` as your entry point. Both entry points register the same tag and support the same attributes. [Package usage](./packages/sjr-baseline/README.md) · [Attribute reference](https://sjr-baseline.vercel.app/reference/attributes/)
+
+## Develop locally
+
+From the repository root, use Node.js 22.23.4 or newer and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter sjr-baseline-docs dev
+```
+
+Open the URL printed by Astro. English is at `/` and Spanish is at `/es/`. The demo uses the component from the workspace. [Contribution guide](./CONTRIBUTING.md) · [Release guide](./RELEASE.md)
+
+## Credits and license
+
+The component was built for BaselineLab and inspired by WebDX’s `baseline-status`. [BaselineLab](https://baselinelab.dev) · [WebDX baseline-status](https://github.com/web-platform-dx/baseline-status) · [WebStatus.dev](https://webstatus.dev/)
+
+Project code is licensed under Apache-2.0. [License](./LICENSE) · [Third-party notices](./packages/sjr-baseline/THIRD_PARTY_NOTICES.md)
