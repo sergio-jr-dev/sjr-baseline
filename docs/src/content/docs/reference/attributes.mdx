@@ -1,0 +1,71 @@
+---
+title: Attributes
+description: Reference for the attribute types, defaults, and options of sjr-baseline.
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+export const attributesExample = `<sjr-baseline
+  feature-id="borders"
+  variant="card"
+  lang="en"
+  browser-version="icon"
+></sjr-baseline>`;
+
+`<sjr-baseline>` accepts the same attributes in the native and Lit implementations.
+
+## Example
+
+<Code code={attributesExample} lang="html" wrap />
+
+## `feature-id`
+
+**Type:** `string`<br />
+**Default:** No value<br />
+**Available in:** All variants<br />
+**Required:** To look up the Baseline status
+
+Selects the feature to look up. Use the ID at the end of the feature's URL on WebStatus. The ID for CSS borders is `borders`. [Borders on WebStatus](https://webstatus.dev/features/borders)
+
+- If you omit the attribute or leave it empty, the component displays “Specify a feature”.
+- If WebStatus returns a 404 for the ID, it displays “Unknown feature”.
+
+## `variant`
+
+**Type:** `"inline" | "badge" | "card"`<br />
+**Default:** `"inline"`<br />
+**Available in:** All variants
+
+Choose how to display the Baseline status.
+
+- [`inline`](/variants/inline/) shows the feature name and status within a line of text.
+- [`badge`](/variants/badge/) shows the status as a compact badge.
+- [`card`](/variants/card/) adds browser support details.
+
+Any other value displays the `inline` variant.
+
+## `lang`
+
+**Type:** `string`<br />
+**Default:** The `lang` attribute on `<html>`<br />
+**Available in:** All variants
+
+Selects the language of the component's messages. WebStatus supplies the feature name.
+
+- `"es"` for Spanish.
+- `"en"` for English.
+
+You can also use regional tags such as `es-ES` or `en-US`. The component uses its own `lang` when it has a value. If you omit it or leave it empty, the component reads `lang` from `<html>`. It uses Spanish when the selected language is unsupported or neither attribute has a value.
+
+## `browser-version`
+
+**Type:** `"icon"`<br />
+**Default:** Attribute omitted<br />
+**Available in:** [`card`](/variants/card/)
+
+Controls how the desktop version of each browser is displayed.
+
+- With the attribute omitted, the card shows the version number when WebStatus provides it.
+- With `"icon"`, a check icon replaces the version number.
+
+In both modes, a warning icon indicates a missing version number.

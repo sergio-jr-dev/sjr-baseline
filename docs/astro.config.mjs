@@ -9,20 +9,72 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'My Docs',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+      customCss: ['./src/styles/theme.css'],
+      expressiveCode: {
+        styleOverrides: { borderRadius: '0.5rem' },
+      },
+      title: 'sjr-baseline',
+      locales: {
+        root: {
+          label: 'English',
+          lang: 'en',
+        },
+        es: {
+          label: 'Español',
+          lang: 'es',
+        },
+      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/sergio-jr-dev/sjr-baseline' },
+        {
+          icon: 'linkedin',
+          label: 'Linkedin',
+          href: 'https://www.linkedin.com/in/sergio-jim%C3%A9nez-rubio/',
+        },
+        {
+          icon: 'external',
+          label: 'Portfolio de',
+          href: 'https://sergiojimenez.vercel.app/',
+        },
+      ],
       sidebar: [
         {
-          label: 'Guides',
+          label: 'Getting started',
+          translations: { es: 'Primeros pasos' },
           items: [
             // Each item here is one entry in the navigation menu.
-            { label: 'Example Guide', slug: 'guides/example' },
-            { label: 'Demo de sjr-baseline', slug: 'guides/inline-demo' },
+            {
+              label: 'Quick start',
+              translations: { es: 'Inicio  rápido' },
+              slug: 'started/quick-start',
+            },
+            { label: 'Live demo', translations: { es: 'Demo' }, slug: 'started/live-demo' },
+          ],
+        },
+        {
+          label: 'Variants',
+          translations: { es: 'Variantes' },
+          items: [
+            { label: 'inline', slug: 'variants/inline' },
+            { label: 'badge', slug: 'variants/badge' },
+            { label: 'card', slug: 'variants/card' },
           ],
         },
         {
           label: 'Reference',
-          items: [{ autogenerate: { directory: 'reference' } }],
+          translations: { es: 'Referencia' },
+          items: [
+            {
+              label: 'Attributes',
+              translations: { es: 'Atributos' },
+              slug: 'reference/attributes',
+            },
+            {
+              label: 'Styling',
+              translations: { es: 'Personalización' },
+              slug: 'reference/styling',
+            },
+          ],
         },
       ],
     }),

@@ -1,0 +1,55 @@
+---
+title: Card
+description: Muestra el estado Baseline de una funcionalidad y su compatibilidad por navegador.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineCard from '@components/sjr-baseline/SjrBaselineCard.astro';
+
+export const cardExample = `<sjr-baseline feature-id="borders" variant="card"></sjr-baseline>`;
+
+export const iconExample = `<sjr-baseline
+  feature-id="borders"
+  variant="card"
+  browser-version="icon"
+></sjr-baseline>`;
+
+export const gapExample = `sjr-baseline[variant="card"] {
+  --sjr-baseline-card-gap: 0.75rem;
+}`;
+
+Usa `card` en una ficha o un laboratorio donde quieras mostrar el estado Baseline de una funcionalidad y explicar desde qué versiones de cada navegador se puede usar.
+
+## Ejemplo
+
+<SjrBaselineCard />
+
+<Code code={cardExample} lang="html" wrap />
+
+## Qué muestra
+
+- El nombre de la funcionalidad y su estado Baseline.
+- El año Baseline cuando WebStatus proporciona la fecha.
+- La compatibilidad en las versiones de escritorio de Chrome, Edge, Firefox y Safari.
+
+Al pasar el puntero sobre un navegador, el detalle incluye también Android para Chrome y Firefox, e iOS para Safari. En navegadores compatibles con Popover API y CSS Anchor Positioning, también puedes abrirlo al enfocar el enlace con el teclado.
+
+Los enlaces de la tarjeta abren la ficha de la funcionalidad en WebStatus en una pestaña nueva.
+
+## Personalización
+
+Cambia `feature-id` para elegir la funcionalidad que quieres mostrar. Puedes usar `lang="es"` o `lang="en"` para fijar el idioma del estado y del detalle por navegador.
+
+La tarjeta muestra los números de versión de escritorio por defecto. Añade `browser-version="icon"` para mostrar iconos de confirmación en su lugar cuando hay una versión registrada. En ambos modos, un icono de aviso indica que falta el número de versión.
+
+<Code code={iconExample} lang="html" wrap />
+
+Con la propiedad CSS `--sjr-baseline-card-gap` puedes ajustar la separación entre los elementos de la tarjeta.
+
+<Code code={gapExample} lang="css" wrap />
+
+<LinkCard title="Atributos del componente" href="/es/reference/attributes/" />
+
+<LinkCard title="Personalización con CSS" href="/es/reference/styling/" />
+
+<LinkCard title="Prueba card en la demo" href="/es/started/live-demo/" />

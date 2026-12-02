@@ -1,0 +1,47 @@
+---
+title: Inline
+description: Muestra el nombre y el estado Baseline de una funcionalidad dentro de un texto.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineInline from '@components/sjr-baseline/SjrBaselineInline.astro';
+
+export const inlineExample = `<p>
+  Usa <sjr-baseline feature-id="borders"></sjr-baseline> para delimitar un elemento en CSS.
+</p>`;
+
+export const gapExample = `sjr-baseline {
+  --sjr-baseline-gap: 0.75rem;
+}`;
+
+Usa `inline` para mostrar el estado Baseline de una funcionalidad dentro de una guía o un artículo, justo donde la mencionas. Es la variante predeterminada de `<sjr-baseline>`, así que puedes omitir el atributo `variant`.
+
+## Ejemplo
+
+<p>
+  Usa <SjrBaselineInline /> para delimitar un elemento en CSS.
+</p>
+
+<Code code={inlineExample} lang="html" wrap />
+
+## Qué muestra
+
+- Un punto de color que identifica el estado.
+- El nombre de la funcionalidad.
+- El estado Baseline en texto.
+
+Cuando WebStatus encuentra la funcionalidad, el componente enlaza a su ficha y la abre en una pestaña nueva.
+
+## Personalización
+
+Cambia `feature-id` para elegir la funcionalidad que quieres mostrar. Puedes usar `lang="es"` o `lang="en"` para fijar el idioma del estado.
+
+Con la propiedad CSS `--sjr-baseline-gap` puedes ajustar el espacio entre el punto, el nombre y el estado.
+
+<Code code={gapExample} lang="css" />
+
+<LinkCard title="Atributos del componente" href="/es/reference/attributes/" />
+
+<LinkCard title="Personalización con CSS" href="/es/reference/styling/" />
+
+<LinkCard title="Prueba inline en la demo" href="/es/started/live-demo/" />

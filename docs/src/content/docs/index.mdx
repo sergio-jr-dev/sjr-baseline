@@ -1,40 +1,46 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Baseline status and browser support
+description: Display the Baseline status and browser support of CSS, HTML and JavaScript features on your site.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  title: sjr-baseline
+  tagline: Display the Baseline status and browser support of CSS, HTML and JavaScript features on your site.
   image:
-    file: ../../assets/houston.webp
+    html: >-
+      <img src="/images/baseline-preview-en.webp" width="1296" height="936" class="light:sl-hidden"
+      alt="Borders in a card with its Baseline status and browser versions, alpha() inline, and a limited availability badge."
+      fetchpriority="high" decoding="async">
+      <img src="/images/baseline-preview-en-light.webp" width="1296" height="936" class="dark:sl-hidden"
+      alt="Borders in a card with its Baseline status and browser versions, alpha() inline, and a limited availability badge."
+      fetchpriority="high" decoding="async">
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /started/quick-start/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+    - text: View demo
+      link: /started/live-demo/
+      variant: secondary
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import '@styles/home.css';
 
-## Next steps
+## Features
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+<CardGrid>
+  <Card title="Native JavaScript and Lit" icon="puzzle">
+    Choose a native Web Component or a Lit implementation. Both use the same HTML tag and attributes.
+  </Card>
+  <Card title="Three variants" icon="list-format">
+    Show the status [inline](/variants/inline/), as a compact [badge](/variants/badge/), or in a detailed
+    [card](/variants/card/).
+  </Card>
+  <Card title="Browser support" icon="laptop">
+    Baseline status comes from [WebStatus.dev](https://webstatus.dev/). The `card` variant also displays
+    browser versions when available.
+  </Card>
+  <Card title="Customization" icon="setting">
+    Use [attributes](/reference/attributes/) to configure the component and
+    [CSS](/reference/styling/) to match your site's design.
+  </Card>
 </CardGrid>
