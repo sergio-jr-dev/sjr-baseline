@@ -12,7 +12,7 @@ The workflows pin each Action to a commit so the code that runs stays fixed unti
 
 ## First public release
 
-1. Merge the changes and check that **Build docs and verify package** passed on the `main` commit you want to release. Review the first-release items in [PENDIENTES.md](./PENDIENTES.md) and make the repository public when ready.
+1. Merge the changes and check that **Build docs and verify package** passed on the `main` commit you want to release. Make the repository public when ready.
 2. Verify that `packages/sjr-baseline/package.json` says `0.1.0` and that the [English](./docs/src/content/docs/changelog.mdx) and [Spanish](./docs/src/content/docs/es/changelog.mdx) changelog entries reflect the release. Create the tag from the checked commit on `main`.
 
    ```sh
@@ -38,7 +38,7 @@ The workflows pin each Action to a commit so the code that runs stays fixed unti
    npm view sjr-baseline@0.1.0 version --registry=https://registry.npmjs.org
    ```
 
-4. Install `sjr-baseline@0.1.0` in a project outside this workspace and check the native and Lit examples in separate pages. Follow the [post-publication install check](./PENDIENTES.md) for all documented package managers.
+4. Verify the documented npm, pnpm, and Yarn install commands for `sjr-baseline@0.1.0` in a project outside this workspace. Check the native and Lit examples in separate pages, then update both quick-start guides to reflect the published version.
 5. In GitHub **Releases**, create a draft for the existing `v0.1.0` tag. Use **Package** and **Documentation** sections from the changelog. Link the deployed changelogs in [English](https://sjr-baseline.vercel.app/changelog/) and [Spanish](https://sjr-baseline.vercel.app/es/changelog/). Publish the draft once the install and the deployed documentation are verified.
 
 See [publishing an unscoped npm package](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/) and [managing GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
