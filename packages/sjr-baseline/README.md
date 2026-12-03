@@ -2,6 +2,8 @@
 
 `<sjr-baseline>` displays the Baseline status of CSS, HTML, and JavaScript features using data from [WebStatus.dev](https://webstatus.dev/). It was built for [BaselineLab](https://baselinelab.dev).
 
+[Documentation in English](https://sjr-baseline.vercel.app/started/quick-start/) · [Documentación en español](https://sjr-baseline.vercel.app/es/started/quick-start/)
+
 ## Install
 
 ```sh
@@ -10,12 +12,19 @@ npm install sjr-baseline
 
 In your client-side JavaScript, choose one of the two entry points. Both register the same custom element and accept the same attributes.
 
+In projects with server-side rendering, load the module on the client.
+
+### Native JavaScript
+
 ```js
-import 'sjr-baseline'; // Native JavaScript
-// import 'sjr-baseline/lit'; // Lit
+import 'sjr-baseline';
 ```
 
-In projects with server-side rendering, load the module on the client.
+### Lit
+
+```js
+import 'sjr-baseline/lit';
+```
 
 ## Use
 

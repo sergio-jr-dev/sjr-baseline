@@ -1,7 +1,16 @@
 {
   "name": "sjr-baseline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A web component for displaying Baseline status and browser support for web features.",
+  "homepage": "https://sjr-baseline.vercel.app/",
+  "keywords": [
+    "baseline",
+    "web-components",
+    "custom-elements",
+    "browser-compatibility",
+    "webstatus",
+    "lit"
+  ],
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
