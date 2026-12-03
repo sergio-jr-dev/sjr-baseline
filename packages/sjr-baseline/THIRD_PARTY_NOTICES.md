@@ -38,11 +38,16 @@ SOFTWARE.
 
 ## Browser logos and trademarks
 
-The Chrome, Microsoft Edge, and Firefox SVG vectors match artwork in [SVGL](https://github.com/pheralb/svgl/tree/main/static/library). The Safari vector matches artwork in [SVG Logos](https://github.com/gilbarbara/logos/blob/main/logos/safari.svg), whose collection is distributed under [CC0 1.0](https://github.com/gilbarbara/logos/blob/main/LICENSE.txt).
+The browser icons identify browsers in compatibility results and in screenshots of those results. The marks belong to their respective owners. sjr-baseline is an independent project and is unaffiliated with those owners.
 
-The browser names and logos identify browsers in compatibility results. Chrome belongs to Google, Microsoft Edge to Microsoft, Firefox to Mozilla, and Safari to Apple. sjr-baseline is an independent project. The browser marks remain subject to their owners' terms independently of the project's Apache-2.0 license.
+| Browser | SVG source | Brand guidance |
+| --- | --- | --- |
+| Chrome | [SVGL](https://github.com/pheralb/svgl/blob/main/static/library/chrome.svg) | [Google](https://about.google/brand-resource-center/products-and-services/) |
+| Microsoft Edge | [SVGL](https://github.com/pheralb/svgl/blob/main/static/library/edge.svg) | [Microsoft Edge product icon](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/mscle/documents/presentations/Microsoft_Edge_trademark_guidelines_2025.pdf#page=6) |
+| Firefox | [SVGL](https://github.com/pheralb/svgl/blob/main/static/library/firefox.svg) | [Mozilla](https://www.mozilla.org/en-US/foundation/trademarks/policy/) |
+| Safari | [SVG Logos](https://github.com/gilbarbara/logos/blob/main/logos/safari.svg) | [Apple](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html) |
 
-See the brand guidelines for [Google Chrome](https://about.google/brand-resource-center/products-and-services/), [Microsoft Edge](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/mscle/documents/presentations/Microsoft_Edge_trademark_guidelines_2025.pdf), [Mozilla Firefox](https://www.mozilla.org/en-US/foundation/trademarks/policy/), and [Apple Safari](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html).
+SVGL uses the MIT License reproduced below. SVG Logos distributes its collection under [CC0 1.0](https://github.com/gilbarbara/logos/blob/main/LICENSE.txt). Use of the browser marks remains subject to their owners' terms, independently of the source collections' licenses and sjr-baseline's Apache-2.0 license.
 
 ### SVGL license
 

@@ -36,6 +36,9 @@ export default defineConfig({
       },
       title: 'sjr-baseline',
       routeMiddleware: './src/social-metadata.ts',
+      components: {
+        Footer: './src/components/MetricsFooter.astro',
+      },
       locales: {
         root: {
           label: 'English',

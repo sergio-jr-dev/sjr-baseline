@@ -2,7 +2,7 @@
 
 `<sjr-baseline>` is a Web Component that shows the Baseline status and browser support of CSS, HTML, and JavaScript features. It uses data from WebStatus.dev and comes in three variants. Use `inline` within text, `badge` for a compact status, or `card` to see browser versions where available.
 
-[Documentation in English](https://sjr-baseline.vercel.app/) · [Documentación en español](https://sjr-baseline.vercel.app/es/) · [Live demo](https://sjr-baseline.vercel.app/started/live-demo/)
+[Documentation in English](https://sjr-baseline.vercel.app/) · [Documentación en español](https://sjr-baseline.vercel.app/es/) · [Live demo](https://sjr-baseline.vercel.app/started/live-demo/) · [Roadmap](./ROADMAP.md)
 
 ![The three sjr-baseline variants. The card shows the Baseline status and browser versions for Borders.](./docs/public/images/baseline-preview-en-light.webp)
 
