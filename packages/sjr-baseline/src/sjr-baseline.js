@@ -208,6 +208,8 @@ class SjrBaseline extends HTMLElement {
     // Reusable codes for components variants
     const { name, link, statusCode, feedback, baselineAge, browserImplementations } = this.#view;
     const messages = this.messages;
+    const fallback =
+      feedback === 'error' || feedback === 'unknown' ? [document.createElement('slot')] : [];
     let children;
 
     const statusText = statusCode ? messages.status[statusCode] : messages.feedback[feedback];
@@ -245,7 +247,7 @@ class SjrBaseline extends HTMLElement {
       const $baselineBadge = document.createElement(link ? 'a' : 'span');
       $baselineBadge.setAttribute('part', 'baseline-badge');
       $baselineBadge.append(this.createStatusDot(), $featureStatus);
-      $details.append($baselineBadge);
+      $details.append($baselineBadge, ...fallback);
 
       if (link) {
         this.configureFeatureLink($baselineBadge, link);
@@ -272,7 +274,7 @@ class SjrBaseline extends HTMLElement {
       children = [$span];
 
       $span.append(this.createSvgIcon(BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData));
-      $span.append($featureStatus);
+      $span.append($featureStatus, ...fallback);
 
       return this.#content.replaceChildren(...children);
     }
@@ -291,7 +293,7 @@ class SjrBaseline extends HTMLElement {
 
     $link.append(this.createStatusDot());
     if (name) $link.append(this.createFeatureName(name));
-    $link.append($featureStatus);
+    $link.append($featureStatus, ...fallback);
 
     this.#content.replaceChildren(...children);
   }

@@ -62,6 +62,18 @@ Indica en el atributo obligatorio `feature-id` el identificador de la funcionali
 
 <Code code={useComponent} lang="html" />
 
+## Contenido alternativo
+
+Pon un enlace u otro contenido HTML dentro de `<sjr-baseline>` para ofrecer otra forma de consultar la compatibilidad.
+
+```html
+<sjr-baseline feature-id="borders" variant="card">
+  <a href="https://webstatus.dev/features/borders">Consultar la compatibilidad de los bordes CSS</a>
+</sjr-baseline>
+```
+
+El HTML está disponible antes de que el navegador registre el componente y cuando JavaScript está desactivado. Después del registro, el componente lo muestra junto al mensaje de estado si la petición falla o WebStatus devuelve un 404. Mientras espera la respuesta y cuando recibe los datos, el componente muestra su estado habitual de carga o el estado Baseline. Funciona con las tres variantes en JavaScript nativo y Lit.
+
 ## Variante por defecto
 
 El componente muestra la variante `inline` por defecto. El modo claro u oscuro sigue el `color-scheme` de la página y el atributo `lang` de `<html>` determina si se muestra en español o en inglés.

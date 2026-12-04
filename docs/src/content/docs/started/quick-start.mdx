@@ -62,6 +62,18 @@ Set the required `feature-id` attribute to the ID of the feature whose Baseline 
 
 <Code code={useComponent} lang="html" />
 
+## Fallback content
+
+Put a link or other HTML directly inside `<sjr-baseline>` to give readers another way to check browser support.
+
+```html
+<sjr-baseline feature-id="borders" variant="card">
+  <a href="https://webstatus.dev/features/borders">Check browser support for CSS borders</a>
+</sjr-baseline>
+```
+
+The HTML is available before the browser registers the component and when JavaScript is disabled. After registration, the component shows it alongside the status message if the request fails or WebStatus returns a 404. While the request is pending and when it succeeds, the component shows its usual loading state or Baseline status. This works with all three variants in native JavaScript and Lit.
+
 ## Default variant
 
 The component displays the `inline` variant by default. It follows your page's `color-scheme` for its light or dark appearance and the `lang` attribute on `<html>` to choose between English and Spanish.

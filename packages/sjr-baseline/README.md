@@ -32,7 +32,7 @@ import 'sjr-baseline/lit';
 ```
 <custom-element-demo>
   <template>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/sjr-baseline@0.1.1/dist/sjr-baseline.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/sjr-baseline@0.1.2/dist/sjr-baseline.js"></script>
     <next-code-block></next-code-block>
   </template>
 </custom-element-demo>
@@ -46,6 +46,8 @@ import 'sjr-baseline/lit';
 - Use `inline` (the default) for text, `badge` for a compact status, or `card` to show browser support.
 - Set `theme="light"` or `theme="dark"` to choose a color scheme for the element. Omit `theme` to inherit the page's color scheme.
 - Set `lang="en"` or `lang="es"` to override the document's language.
+
+Place HTML inside `<sjr-baseline>` to give readers an alternative when WebStatus data cannot load. [Fallback content](https://sjr-baseline.vercel.app/started/quick-start/#fallback-content) · [Contenido alternativo](https://sjr-baseline.vercel.app/es/started/quick-start/#contenido-alternativo)
 
 ## License
 
