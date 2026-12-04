@@ -28,6 +28,16 @@ import 'sjr-baseline/lit';
 
 ## Use
 
+<!--
+```
+<custom-element-demo>
+  <template>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/sjr-baseline@0.1.1/dist/sjr-baseline.js"></script>
+    <next-code-block></next-code-block>
+  </template>
+</custom-element-demo>
+```
+-->
 ```html
 <sjr-baseline feature-id="borders" variant="card" theme="dark"></sjr-baseline>
 ```

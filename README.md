@@ -1,5 +1,7 @@
 # sjr-baseline
 
+[![Published on webcomponents.org](https://img.shields.io/badge/webcomponents.org-published-blue.svg?style=flat-square)](https://www.webcomponents.org/element/sjr-baseline)
+
 `<sjr-baseline>` is a Web Component that shows the Baseline status and browser support of CSS, HTML, and JavaScript features. It uses data from WebStatus.dev and comes in three variants. Use `inline` within text, `badge` for a compact status, or `card` to see browser versions where available.
 
 [Documentation in English](https://sjr-baseline.vercel.app/) · [Documentación en español](https://sjr-baseline.vercel.app/es/) · [Live demo](https://sjr-baseline.vercel.app/started/live-demo/) · [Roadmap](./ROADMAP.md)
