@@ -171,7 +171,7 @@ class SjrBaseline extends LitElement {
     `;
   }
 
-  renderCard(statusLabel, icon) {
+  renderCard(statusLabel, icon, fallback) {
     const { name, link, statusCode, baselineAge } = this.view;
     const messages = this.messages;
     const year = baselineAge?.split('-')[0];
@@ -202,14 +202,14 @@ class SjrBaseline extends LitElement {
                   ${this.createBrowserList()}
                   <span hidden id="sr-description">${messages.linkNewTab}</span>
                 `
-              : html`<span part="baseline-badge">${badgeContent}</span>`
+              : html`<span part="baseline-badge">${badgeContent}</span>${fallback}`
           }
         </div>
       </article>
     `;
   }
 
-  renderBadge(statusLabel, icon) {
+  renderBadge(statusLabel, icon, fallback) {
     const { statusCode } = this.view;
 
     return html`
@@ -217,11 +217,12 @@ class SjrBaseline extends LitElement {
       <span part="container" class="badge-card" data-baseline-status=${statusCode ?? nothing}>
         ${unsafeSVG(icon)}
         <span part="status" class="status">${statusLabel}</span>
+        ${fallback}
       </span>
     `;
   }
 
-  renderInline(statusLabel) {
+  renderInline(statusLabel, fallback) {
     const { name, link, statusCode } = this.view;
     const linkDescription = this.messages.linkDescription;
 
@@ -249,7 +250,7 @@ class SjrBaseline extends LitElement {
                 </a>
                 <span hidden id="sr-description">${linkDescription}</span>
               `
-            : html`<span part="container" class="inline-card">${content}</span>`
+            : html`<span part="container" class="inline-card">${content}${fallback}</span>`
         }
       </div>
     `;
@@ -262,15 +263,16 @@ class SjrBaseline extends LitElement {
 
     const statusLabel = link ? messages.status[statusCode] : messages.feedback[feedback];
     const icon = BASELINE_ICONS_RAW[statusCode] ?? BASELINE_ICONS_RAW.noData;
+    const fallback = feedback === 'error' || feedback === 'unknown' ? html`<slot></slot>` : nothing;
 
     // Component variants
     if (this._componentVariant === 'card') {
-      return this.renderCard(statusLabel, icon);
+      return this.renderCard(statusLabel, icon, fallback);
     }
 
-    if (this._componentVariant === 'badge') return this.renderBadge(statusLabel, icon);
+    if (this._componentVariant === 'badge') return this.renderBadge(statusLabel, icon, fallback);
 
-    return this.renderInline(statusLabel);
+    return this.renderInline(statusLabel, fallback);
   }
 }
 
