@@ -1,6 +1,6 @@
 # Releasing sjr-baseline
 
-A Git tag such as `v0.1.0` identifies the source commit. An npm publication makes that package version installable. A GitHub Release adds notes and source downloads to an existing tag. Publish the release notes after verifying that the npm version is available.
+A Git tag such as `v0.2.0` identifies the source commit and starts publication. An npm publication makes that package version installable. Once the public npm tarball is verified, a GitHub Release adds notes and source downloads to the tag.
 
 ## Checks on pull requests
 
@@ -10,7 +10,9 @@ CI installs the locked workspace dependencies with pnpm, builds the English and 
 
 The workflows pin each Action to a commit so the code that runs stays fixed until its pin is updated. CI and package preparation use the contributor baseline of Node.js 22.23.4. The publishing job uses Node.js 24 with a bundled npm version that supports trusted publishing.
 
-## First public release
+## First public release (historical)
+
+This procedure bootstrapped `0.1.0` before the package had a trusted publisher.
 
 1. Merge the changes and check that **Build docs and verify package** passed on the `main` commit you want to release. Make the repository public when ready.
 2. Verify that `packages/sjr-baseline/package.json` says `0.1.0` and that the [English](./docs/src/content/docs/changelog.mdx) and [Spanish](./docs/src/content/docs/es/changelog.mdx) changelog entries reflect the release. Create the tag from the checked commit on `main`.
@@ -45,22 +47,35 @@ See [publishing an unscoped npm package](https://docs.npmjs.com/creating-and-pub
 
 ## Later releases with trusted publishing
 
-When preparing the next release, open `sjr-baseline` on npmjs.com and go to **Settings → Trusted publishing**. Add GitHub Actions for owner `sergio-jr-dev`, repository `sjr-baseline`, and workflow filename `publish.yml`. Leave the environment field empty and enable direct `npm publish`. Create the connection close to the next release because npm requires a first successful publish within two days of setup. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+The npm trusted publisher uses the `publish.yml` workflow in `sergio-jr-dev/sjr-baseline`. The publishing job requests a short-lived OIDC credential to send the workflow's verified tarball to npm. npm adds provenance on the public package. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 
-1. Bump the version in `packages/sjr-baseline/package.json`, update both changelog entries, merge, and tag the checked `main` commit with the matching stable `vX.Y.Z` tag. Push that tag.
-2. Run [Publish to npm](./.github/workflows/publish.yml) against the tag. Replace `vX.Y.Z` with the actual tag. Without the `publish` input, the workflow validates the tag and stores the archive for inspection.
-
-   ```sh
-   gh workflow run publish.yml --ref vX.Y.Z
-   ```
-
-3. When ready, run it with publishing enabled. The publishing job downloads the archive from its own preparation job and sends it to npm without rebuilding it. Only that job can request the short-lived OIDC credential. On a public repository and package, npm adds provenance showing which workflow and ref produced the archive.
+1. Prepare the version in `packages/sjr-baseline/package.json` and one entry in each changelog. Contributor PRs can merge independently. The maintainer chooses when to include those changes in a release.
+2. Merge the release changes and wait for CI to pass on that exact commit on `main`. Create and push a matching stable tag. Replace `0.2.0` with the prepared version.
 
    ```sh
-   gh workflow run publish.yml --ref vX.Y.Z -f publish=true
-   gh run watch
+   git switch main
+   git pull --ff-only origin main
+   git tag -a v0.2.0 -m "sjr-baseline 0.2.0"
+   git push origin refs/tags/v0.2.0
    ```
 
-4. Verify the npm version and the install before publishing the GitHub Release for the existing tag. If a workflow fails after sending the package, check npm for the version before retrying. Once npm accepts a name and version, that pair cannot be published again. Use a new version if the released contents need a fix.
+3. Follow [Publish to npm](./.github/workflows/publish.yml) in GitHub Actions. It verifies the tag, CI result, and package contents, then publishes to npm and waits until the public tarball matches. It creates the GitHub Release from the English changelog entry and links both language versions of the changelog.
+
+### Verify or resume a tagged release
+
+Run the workflow manually to inspect the archive and release notes for an existing tag. Replace `vX.Y.Z` with the actual tag.
+
+```sh
+gh workflow run publish.yml --ref vX.Y.Z
+```
+
+Enable publication to resume after a failed run. If npm already has the matching archive, the workflow proceeds to verify the public download and create any missing GitHub Release. An existing public release keeps its notes. If npm has different contents for that version, prepare a new version.
+
+```sh
+gh workflow run publish.yml --ref vX.Y.Z -f publish=true
+gh run watch --exit-status
+```
+
+These commands use the workflow at the specified tag. Tags created before the automation follow the workflow that shipped with their commit.
 
 See [running a workflow manually](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) and [npm publish](https://docs.npmjs.com/cli/v11/commands/npm-publish/).
