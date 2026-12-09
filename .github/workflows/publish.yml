@@ -1,10 +1,13 @@
 name: Publish to npm
 
 on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the verified tarball to npm using trusted publishing
+        description: Publish to npm and create the GitHub Release, or resume a partial release
         type: boolean
         default: false
 
@@ -12,16 +15,19 @@ permissions: {}
 
 concurrency:
   group: npm-publish
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   prepare:
     name: Verify the tag and pack
-    if: github.repository == 'sergio-jr-dev/sjr-baseline'
+    if: github.repository == 'sergio-jr-dev/sjr-baseline' && (github.event_name == 'workflow_dispatch' || github.event.created)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: read
+    outputs:
+      already-published: ${{ steps.registry.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,22 +48,45 @@ jobs:
             echo 'The release tag must point to a commit on main.' >&2
             exit 1
           fi
+      - name: Require CI to have passed on the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main \
+            --event push --commit "$commit" --limit 1 --json conclusion --jq '.[0].conclusion')
+          if [[ "$conclusion" != success ]]; then
+            echo "CI must pass on main for $commit before releasing." >&2
+            exit 1
+          fi
       - name: Pack and inspect the npm package
         id: pack
         run: |
           tarball=$(node .github/scripts/pack-package.mjs "$RUNNER_TEMP/npm-package")
           tar -tzf "$tarball"
           printf 'tarball=%s\n' "$tarball" >> "$GITHUB_OUTPUT"
+      - name: Generate the release notes from the changelog
+        run: node .github/scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/npm-package/release-notes.md"
+      - name: Check for an existing npm publication
+        if: github.event_name == 'push' || inputs.publish
+        id: registry
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+        run: |
+          published=$(node .github/scripts/check-npm-release.mjs "$TARBALL" check)
+          printf 'published=%s\n' "$published" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-package
-          path: ${{ steps.pack.outputs.tarball }}
+          path: |
+            ${{ steps.pack.outputs.tarball }}
+            ${{ runner.temp }}/npm-package/release-notes.md
           if-no-files-found: error
           retention-days: 7
 
   publish:
     name: Publish the verified tarball
-    if: inputs.publish
+    if: github.event_name == 'push' || inputs.publish
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -74,4 +103,41 @@ jobs:
           name: npm-package
           path: ${{ runner.temp }}/npm-package
       - name: Publish to the npm registry
+        if: needs.prepare.outputs.already-published == 'false'
         run: npm publish "$RUNNER_TEMP/npm-package/sjr-baseline-${GITHUB_REF_NAME#v}.tgz" --access public --ignore-scripts
+
+  release:
+    name: Verify npm and create the GitHub Release
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.4'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package
+      - name: Verify the public tarball matches the workflow artifact
+        run: node .github/scripts/check-npm-release.mjs "$RUNNER_TEMP/npm-package/sjr-baseline-${GITHUB_REF_NAME#v}.tgz" wait
+      - name: Create the GitHub Release for the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if release=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,url); then
+            if ! jq -e '(.isDraft or .isPrerelease) | not' <<< "$release" > /dev/null; then
+              echo "The release for $GITHUB_REF_NAME is a draft or prerelease. Review it in GitHub." >&2
+              exit 1
+            fi
+            jq -r '.url' <<< "$release"
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/npm-package/release-notes.md"
+          fi
