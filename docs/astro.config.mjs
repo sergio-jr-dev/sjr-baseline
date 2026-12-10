@@ -83,12 +83,18 @@ export default defineConfig({
             { label: 'inline', slug: 'variants/inline' },
             { label: 'badge', slug: 'variants/badge' },
             { label: 'card', slug: 'variants/card' },
+            { label: 'table', slug: 'variants/table' },
           ],
         },
         {
           label: 'Reference',
           translations: { es: 'Referencia' },
           items: [
+            {
+              label: 'Compatibility',
+              translations: { es: 'Compatibilidad' },
+              slug: 'reference/compatibility',
+            },
             {
               label: 'Attributes',
               translations: { es: 'Atributos' },

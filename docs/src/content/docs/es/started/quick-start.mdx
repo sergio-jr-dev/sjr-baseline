@@ -56,11 +56,15 @@ Si usas el código fuente del repositorio, utiliza un empaquetador que admita im
 
 La apariencia también depende de la compatibilidad CSS del navegador. El componente usa `light-dark()` para adaptar los colores al tema claro u oscuro y `corner-shape` para dar forma a las esquinas en los navegadores compatibles.
 
+[Consulta la tabla de compatibilidad por navegador](/es/reference/compatibility/).
+
 ## Uso
 
-Indica en el atributo obligatorio `feature-id` el identificador de la funcionalidad cuyo estado Baseline quieras mostrar. Puedes buscar el identificador en [WebStatus](https://webstatus.dev/).
+Para mostrar el estado Baseline de una funcionalidad, indica su identificador en `feature-id`. Puedes buscar el identificador en [WebStatus](https://webstatus.dev/).
 
 <Code code={useComponent} lang="html" />
+
+Para comparar varias funcionalidades, pasa sus identificadores en [`feature-ids`](/es/reference/attributes/#feature-ids) con la [variante `table`](/es/variants/table/).
 
 ## Contenido alternativo
 
@@ -72,7 +76,7 @@ Pon un enlace u otro contenido HTML dentro de `<sjr-baseline>` para ofrecer otra
 </sjr-baseline>
 ```
 
-El HTML está disponible antes de que el navegador registre el componente y cuando JavaScript está desactivado. Después del registro, el componente lo muestra junto al mensaje de estado si la petición falla o WebStatus devuelve un 404. Mientras espera la respuesta y cuando recibe los datos, el componente muestra su estado habitual de carga o el estado Baseline. Funciona con las tres variantes en JavaScript nativo y Lit.
+El HTML está disponible antes de que el navegador registre el componente y cuando JavaScript está desactivado. Después del registro, el componente lo muestra junto al mensaje de estado si la petición falla o WebStatus devuelve un 404. En la variante `table`, aparece una vez debajo de la tabla si alguna fila no se puede cargar. Funciona en JavaScript nativo y Lit.
 
 ## Variante por defecto
 
@@ -81,8 +85,6 @@ El componente muestra la variante `inline` por defecto. El modo claro u oscuro s
 <SjrBaselineInline />
 
 ## Personalización
-
-Prueba las tres variantes para elegir la que mejor encaje en tu proyecto.
 
 Usa `lang` para fijar el idioma y [`theme`](/es/reference/attributes/#theme) para elegir el tema claro u oscuro de un componente.
 

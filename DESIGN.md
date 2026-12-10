@@ -102,7 +102,7 @@ components:
 
 ## Overview
 
-The documentation helps web developers install the component, compare its three variants, and find the public API. The homepage uses a short introduction, two actions, and a product screenshot. The component presents Baseline information with the same visual language in native JavaScript and Lit.
+The documentation helps web developers install the component, compare its variants, and find the public API. The homepage uses a short introduction, two actions, and a product screenshot. The component presents Baseline information with the same visual language in native JavaScript and Lit.
 
 ## Colors
 
@@ -136,6 +136,7 @@ Use the radius tokens for code blocks, homepage cards, demo panels, and the comp
 - **Inline.** Place the feature name and status together with a small dot. Keep the WebStatus link and its visible keyboard focus when a feature is available.
 - **Badge.** Show the status icon and label in a compact indicator. Put any needed feature name in the surrounding text.
 - **Card.** Show the feature name, status, available year, and browser details. The chips present versions or status icons and keep accessible names. Use the shared [tooltip behavior](./packages/sjr-baseline/src/card-tooltip.js) for desktop and mobile details. The popovers respond to hover and keyboard focus, close on Escape, and fall back to a native title when the required browser features are unavailable.
+- **Table.** Keep the caption, row headings, and browser columns in a semantic table. Tint each row by its Baseline status and share the card's badges and tooltips. Use an icon with accessible text when a browser version is missing. Keep the Baseline status readable as text and allow horizontal scrolling within the table on narrow screens.
 - **Feedback.** Use the [localized states](./packages/sjr-baseline/src/messages.js) for a missing feature ID, loading, an unknown feature, or a request error. Keep these messages legible inside the selected variant.
 - **Demo controls.** Use [visible labels and native selects](./docs/src/components/sjr-baseline/SjrBaselinePlayground.astro). Keep the selected feature, theme, browser version format, and copyable markup in sync. Controls are disabled until initialized, and the browser version format is disabled for an unknown feature.
 

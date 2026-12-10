@@ -24,6 +24,11 @@ export const BASELINE_MESSAGES = {
       unavailable: 'sin compatibilidad',
       noData: 'sin datos',
     },
+    table: {
+      caption: 'Compatibilidad por navegador',
+      feature: 'Funcionalidad',
+      withoutIds: 'Indica una o más funcionalidades',
+    },
   },
   en: {
     status: {
@@ -49,6 +54,11 @@ export const BASELINE_MESSAGES = {
       available: 'supported, version unknown',
       unavailable: 'unsupported',
       noData: 'no data',
+    },
+    table: {
+      caption: 'Browser compatibility',
+      feature: 'Feature',
+      withoutIds: 'Specify one or more features',
     },
   },
 };

@@ -1,6 +1,6 @@
 {
   "name": "sjr-baseline",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A web component for displaying Baseline status and browser support for web features.",
   "homepage": "https://sjr-baseline.vercel.app/",
   "keywords": [

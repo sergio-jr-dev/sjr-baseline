@@ -56,11 +56,15 @@ If you use the source directly from the repository, use a bundler that handles S
 
 The component's appearance also depends on the browser's CSS support. It uses `light-dark()` to adapt its colors to the light or dark theme and `corner-shape` for its corner styling where supported.
 
+[Check the browser compatibility table](/reference/compatibility/).
+
 ## Usage
 
-Set the required `feature-id` attribute to the ID of the feature whose Baseline status you want to show. You can look up feature IDs on [WebStatus](https://webstatus.dev/).
+To show the Baseline status of one feature, set `feature-id` to its ID. You can look up feature IDs on [WebStatus](https://webstatus.dev/).
 
 <Code code={useComponent} lang="html" />
+
+To compare several features, pass their IDs in [`feature-ids`](/reference/attributes/#feature-ids) with the [`table` variant](/variants/table/).
 
 ## Fallback content
 
@@ -72,7 +76,7 @@ Put a link or other HTML directly inside `<sjr-baseline>` to give readers anothe
 </sjr-baseline>
 ```
 
-The HTML is available before the browser registers the component and when JavaScript is disabled. After registration, the component shows it alongside the status message if the request fails or WebStatus returns a 404. While the request is pending and when it succeeds, the component shows its usual loading state or Baseline status. This works with all three variants in native JavaScript and Lit.
+The HTML is available before the browser registers the component and when JavaScript is disabled. After registration, the component shows it alongside the status message if the request fails or WebStatus returns a 404. In the `table` variant, it appears once below the table if any row fails to load. This works in native JavaScript and Lit.
 
 ## Default variant
 
@@ -81,8 +85,6 @@ The component displays the `inline` variant by default. It follows your page's `
 <SjrBaselineInline />
 
 ## Customization
-
-The component currently offers three variants. Try them all to see which one fits your project.
 
 Use `lang` to set the language and [`theme`](/reference/attributes/#theme) to choose a light or dark appearance for a component.
 
