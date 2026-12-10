@@ -36,7 +36,7 @@
   min-inline-size: 0;
 }
 
-:is(.inline-card, .badge-card, .full-card) {
+:is(.inline-card, .badge-card, .full-card, .table-scroll, .table-message) {
   --_sjr-baseline-radius: var(--sjr-baseline-radius, 15px);
   --_sjr-baseline-shadow: light-dark(
       color-mix(in oklch, white 88%, var(--_sjr-baseline-indicator-color)),
@@ -45,12 +45,15 @@
     0 1px 4px;
 
   font-family: var(--sjr-baseline-font-family, inherit);
-  corner-shape: squircle;
   box-shadow: var(--_sjr-baseline-shadow);
   color: var(--sjr-baseline-color, var(--_sjr-baseline-text));
 }
 
-:where(.inline-card, .badge-card, .full-card, .table-scroll tbody tr) {
+:is(.inline-card, .badge-card, .full-card) {
+  corner-shape: squircle;
+}
+
+:where(.inline-card, .badge-card, .full-card, .table-scroll, .table-message, .table-scroll tbody tr) {
   --_sjr-baseline-indicator-color: var(--_sjr-baseline-unknown-color);
 }
 
@@ -362,11 +365,8 @@
     var(--_sjr-baseline-table-surface)
   );
 
-  border: 1px solid var(--_sjr-baseline-table-border);
-  border-radius: var(--sjr-baseline-radius, 15px);
+  border-radius: var(--_sjr-baseline-radius);
   background-color: var(--_sjr-baseline-table-surface);
-  color: var(--sjr-baseline-color, var(--_sjr-baseline-text));
-  font-family: var(--sjr-baseline-font-family, inherit);
   font-size: var(--sjr-baseline-font-size, 0.875rem);
   line-height: var(--sjr-baseline-line-height, 1.35);
 }
@@ -378,6 +378,7 @@
 
 .table-scroll {
   overflow: auto;
+  scrollbar-color: color-mix(in srgb, currentColor 70%, transparent) transparent;
 
   table {
     inline-size: 100%;
