@@ -6,6 +6,8 @@
 
 [Documentation in English](https://sjr-baseline.vercel.app/) · [Documentación en español](https://sjr-baseline.vercel.app/es/) · [Live demo](https://sjr-baseline.vercel.app/started/live-demo/) · [Roadmap](./ROADMAP.md)
 
+![The table variant compares Baseline status and browser versions for Cascade layers, @scope, and at-rule().](./docs/public/images/baseline-table-preview-en-dark.webp)
+
 ![The inline, badge, and card variants. The card shows the Baseline status and browser versions for Borders.](./docs/public/images/baseline-preview-en-light.webp)
 
 ## Quick start
