@@ -407,6 +407,7 @@
   caption {
     padding: var(--sjr-baseline-padding, 0.75rem 1rem);
     border-block-end: 1px solid var(--_sjr-baseline-table-border);
+    font-size: 1.125em;
     text-align: start;
   }
 
