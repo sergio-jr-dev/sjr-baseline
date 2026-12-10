@@ -1,0 +1,38 @@
+---
+import SjrBaselineTable from './SjrBaselineTable.astro';
+
+interface Props {
+  fallbackLabel: string;
+}
+
+const { fallbackLabel } = Astro.props;
+const features = [
+  { id: 'autonomous-custom-elements', name: 'Autonomous custom elements' },
+  { id: 'shadow-dom', name: 'Shadow DOM' },
+  { id: 'fetch', name: 'Fetch' },
+  { id: 'aborting', name: 'AbortController and AbortSignal' },
+  { id: 'shadow-parts', name: 'Shadow parts' },
+  { id: 'nesting', name: 'Nesting' },
+  { id: 'light-dark', name: 'light-dark()' },
+  { id: 'color-mix', name: 'color-mix()' },
+  { id: 'corner-shape', name: 'corner-shape' },
+  { id: 'text-box', name: 'text-box' },
+  { id: 'container-queries', name: 'Container queries (size)' },
+  { id: 'scrollbar-color', name: 'scrollbar-color' },
+  { id: 'popover', name: 'Popover' },
+  { id: 'anchor-positioning', name: 'Anchor positioning' },
+];
+
+const featureIds = features.map(({ id }) => id).join(' ');
+---
+
+<SjrBaselineTable featureIds={featureIds}>
+  <details>
+    <summary>{fallbackLabel}</summary>
+    <ul>
+      {features.map(({ id, name }) => (
+        <li><a href={`https://webstatus.dev/features/${id}`}>{name}</a></li>
+      ))}
+    </ul>
+  </details>
+</SjrBaselineTable>

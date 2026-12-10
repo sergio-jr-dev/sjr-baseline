@@ -91,6 +91,11 @@ export default defineConfig({
           translations: { es: 'Referencia' },
           items: [
             {
+              label: 'Compatibility',
+              translations: { es: 'Compatibilidad' },
+              slug: 'reference/compatibility',
+            },
+            {
               label: 'Attributes',
               translations: { es: 'Atributos' },
               slug: 'reference/attributes',

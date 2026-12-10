@@ -3,7 +3,7 @@
 ## 0.2.0
 
 - Add the `table` variant to both the native JavaScript and Lit implementations.
-- Add a browser compatibility page in English and Spanish covering the web platform features that sjr-baseline itself uses, including Custom Elements, Shadow DOM, `light-dark()`, and `corner-shape`.
+- Document browser support for the web platform features used by sjr-baseline. [English](./docs/src/content/docs/reference/compatibility.mdx) · [Español](./docs/src/content/docs/es/reference/compatibility.mdx)
 
 ## 0.3.0
 

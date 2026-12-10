@@ -1,0 +1,28 @@
+---
+title: Compatibility
+description: Browser support for the web platform features used by sjr-baseline.
+---
+
+import SjrBaselineCompatibility from '@components/sjr-baseline/SjrBaselineCompatibility.astro';
+
+## Component requirements
+
+The native JavaScript and Lit entry points both register `<sjr-baseline>` as an autonomous custom element and render it inside a shadow root. They use Fetch to request data from WebStatus and `AbortController` to cancel requests when the element is removed or the feature selection changes.
+
+On server-rendered pages, import the entry point on the client to register the element. You can provide [fallback content](/started/quick-start/#fallback-content) for readers without JavaScript or when the component cannot load its data.
+
+## Web platform features
+
+The table shows the Baseline status and desktop browser versions for individual features used by the component. Each linked badge opens its WebStatus entry. You can scroll the table horizontally on narrow screens.
+
+WebStatus can take a few days to reflect support added in a browser release while its data sources are updated and synchronized. To check a recent change, also consult the browser's release notes. [WebStatus data sources](https://github.com/GoogleChrome/webstatus.dev/blob/main/docs/ARCHITECTURE.md#4-data-ingestion-pipeline-internal-project)
+
+<SjrBaselineCompatibility fallbackLabel="Look up these features on WebStatus" />
+
+## Styling and tooltips
+
+- **Themes and appearance.** The stylesheet uses CSS nesting, `light-dark()` for the light and dark palettes, and `color-mix()` to blend status colors. `corner-shape` shapes the corners where supported. The border radius still applies without it.
+- **Layout and customization.** Container queries adapt the `card` layout to narrow containers. `text-box` trims extra space around text in `inline` and `badge`, and `scrollbar-color` styles the `table` scrollbar. You can customize exposed elements with [Shadow DOM parts](/reference/styling/#shadow-dom-parts).
+- **Tooltips.** The `card` and `table` tooltips use the Popover API and CSS Anchor Positioning. When either is unavailable, the component provides a native `title` tooltip.
+
+For framework interoperability, consult the tests for your framework and version. [Custom Elements Everywhere](https://custom-elements-everywhere.com/)

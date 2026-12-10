@@ -1,0 +1,28 @@
+---
+title: Compatibilidad
+description: Compatibilidad por navegador de las funcionalidades web que usa sjr-baseline.
+---
+
+import SjrBaselineCompatibility from '@components/sjr-baseline/SjrBaselineCompatibility.astro';
+
+## Requisitos del componente
+
+Las implementaciones de JavaScript nativo y Lit registran `<sjr-baseline>` como elemento personalizado autónomo y lo renderizan dentro de un Shadow DOM. Usan Fetch para consultar WebStatus y `AbortController` para cancelar las peticiones al retirar el componente o cambiar la selección de funcionalidades.
+
+En páginas renderizadas en el servidor, importa el módulo en el cliente para registrar la etiqueta. Puedes proporcionar [contenido alternativo](/es/started/quick-start/#contenido-alternativo) para cuando JavaScript esté desactivado o el componente no pueda cargar sus datos.
+
+## Funcionalidades de la plataforma web
+
+La tabla muestra el estado Baseline y las versiones de escritorio de cada funcionalidad que usa el componente. Las insignias con enlace abren su ficha en WebStatus. En pantallas estrechas puedes desplazar la tabla horizontalmente.
+
+WebStatus puede tardar unos días en reflejar el soporte que añade una nueva versión de un navegador, mientras se actualizan y sincronizan sus fuentes. Para comprobar un cambio reciente, consulta también las notas de versión del navegador. [Fuentes de datos de WebStatus](https://github.com/GoogleChrome/webstatus.dev/blob/main/docs/ARCHITECTURE.md#4-data-ingestion-pipeline-internal-project)
+
+<SjrBaselineCompatibility fallbackLabel="Consultar estas funcionalidades en WebStatus" />
+
+## Estilos y mensajes emergentes
+
+- **Temas y apariencia.** La hoja de estilos usa CSS Nesting, `light-dark()` para las paletas clara y oscura y `color-mix()` para mezclar los colores de estado. `corner-shape` da forma a las esquinas cuando está disponible. En los demás navegadores se aplica el radio del borde.
+- **Disposición y personalización.** Las consultas de contenedor adaptan `card` a contenedores estrechos. `text-box` recorta el espacio alrededor del texto en `inline` y `badge`, y `scrollbar-color` da estilo a la barra de desplazamiento de `table`. Puedes personalizar los elementos expuestos mediante [partes de Shadow DOM](/es/reference/styling/#partes-de-shadow-dom).
+- **Mensajes emergentes.** Las variantes `card` y `table` usan Popover API y CSS Anchor Positioning. Si falta alguna de las dos, el componente muestra el mensaje nativo de `title`.
+
+Para comprobar la interoperabilidad con frameworks, consulta las pruebas de tu framework y versión. [Custom Elements Everywhere](https://custom-elements-everywhere.com/)
