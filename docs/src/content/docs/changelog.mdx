@@ -3,6 +3,21 @@ title: Changelog
 description: Changes to the sjr-baseline package and its documentation.
 ---
 
+## 0.2.0
+
+<time dateTime="2026-12-10">December 10, 2026</time>
+
+### Package
+
+- The new `table` variant compares the Baseline status and browser support of several features in both native JavaScript and Lit. Pass a space-separated list of Web Features IDs in `feature-ids`.
+- The table reuses the card’s Baseline indicators and browser badges. Browser badges show details on hover or keyboard focus, including mobile versions when available. If a feature request fails, its row reports the failure and the other rows remain visible.
+- The [WebComponents.org demo](https://www.webcomponents.org/element/sjr-baseline) now compares three features in a table.
+
+### Documentation
+
+- The [table guide](/variants/table/) demonstrates all four states, including what happens when WebStatus cannot find a feature ID.
+- The [browser compatibility reference](/reference/compatibility/) lists the web features that sjr-baseline uses and explains the fallbacks.
+
 ## 0.1.2
 
 <time dateTime="2026-12-04">December 4, 2026</time>

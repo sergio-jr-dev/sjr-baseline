@@ -28,18 +28,22 @@ import 'sjr-baseline/lit';
 
 ## Use
 
+```html
+<sjr-baseline feature-id="borders" variant="card" theme="dark"></sjr-baseline>
+```
+
 <!--
 ```
 <custom-element-demo>
   <template>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/sjr-baseline@0.1.2/dist/sjr-baseline.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/sjr-baseline@0.2.0/dist/sjr-baseline.js"></script>
     <next-code-block></next-code-block>
   </template>
 </custom-element-demo>
 ```
 -->
 ```html
-<sjr-baseline feature-id="borders" variant="card" theme="dark"></sjr-baseline>
+<sjr-baseline variant="table" feature-ids="cascade-layers scope supports-at-rule" theme="dark"></sjr-baseline>
 ```
 
 - Look up a feature on [WebStatus.dev](https://webstatus.dev/) and use the ID at the end of its URL as `feature-id`.
