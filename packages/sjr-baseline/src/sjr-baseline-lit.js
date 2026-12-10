@@ -60,8 +60,10 @@ class SjrBaseline extends LitElement {
     }
   }
 
-  willUpdate() {
-    dismissCardTooltip(this.renderRoot);
+  willUpdate(changedProperties) {
+    if (this._componentVariant !== 'table' || changedProperties.size > 0) {
+      dismissCardTooltip(this.renderRoot);
+    }
   }
 
   updated() {
@@ -155,56 +157,72 @@ class SjrBaseline extends LitElement {
     return html`<span id=${id} part="tooltip" role="tooltip">${text}</span>`;
   }
 
-  createBrowserList() {
-    const { link, browserImplementations } = this.view;
-    const messages = this.messages;
-    const browsers = Object.entries(BROWSERS);
-    const versionType = this._componentBrowserVersion;
+  renderBrowserChip(browserId, browser, feature, messages, rowIndex) {
+    const { link, browserImplementations } = feature;
+    const desktop = browserImplementations?.[browserId];
+    const version = getBrowserVersion(desktop);
+    const isTable = rowIndex !== undefined;
+    const label = version || (isTable
+      ? getTableBrowserLabel(desktop, messages.browserSupport)
+      : messages.unknownBrowserVersion);
+    const accessibleName = `${browser.name} · ${label}`;
+    let versionContent = version;
+    if (!version) {
+      versionContent = unsafeSVG(UNKNOWN_VERSION_ICON_RAW);
+    } else if (!isTable && this._componentBrowserVersion === 'icon') {
+      versionContent = unsafeSVG(CHECK_VERSION_ICON_RAW);
+    }
 
+    const content = html`
+      ${unsafeSVG(browser.icon)}
+      <span part="browser-version">${versionContent}</span>
+    `;
+    if (!link) {
+      return html`
+        <span part="browser-chip">
+          ${content}
+          <span class="sr-only">${accessibleName}</span>
+        </span>
+      `;
+    }
+
+    const tooltipId = isTable ? `tooltip-row-${rowIndex}-${browserId}` : `tooltip-${browserId}`;
+    const tooltipText = getBrowserTooltipText(
+      browserId,
+      browser,
+      browserImplementations,
+      messages.browserSupport,
+    );
+    return html`
+      <a
+        part="browser-chip"
+        aria-label=${accessibleName}
+        href=${link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby=${`${tooltipId} sr-description`}
+      >${content}</a>
+      ${this.renderTooltip(tooltipId, tooltipText)}
+    `;
+  }
+
+  createBrowserList(messages) {
     return html`
       <ul role="list" part="browser-list" aria-label=${messages.browserVersions}>
-        ${browsers.map(([browserId, browser]) => {
-          const desktop = browserImplementations?.[browserId];
-          const version = getBrowserVersion(desktop);
-          const tooltipId = `tooltip-${browserId}`;
-          const tooltipText = getBrowserTooltipText(
-            browserId,
-            browser,
-            browserImplementations,
-            messages.browserSupport,
-          );
-          let versionContent = version;
-
-          if (!version) {
-            versionContent = unsafeSVG(UNKNOWN_VERSION_ICON_RAW);
-          } else if (versionType === 'icon') {
-            versionContent = unsafeSVG(CHECK_VERSION_ICON_RAW);
-          }
-
-          return html`
-            <li>
-              <a
-                part="browser-chip"
-                aria-label=${`${browser.name} · ${version || messages.unknownBrowserVersion}`}
-                href=${link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-describedby=${`${tooltipId} sr-description`}
-              >
-                ${unsafeSVG(browser.icon)}
-                <span part="browser-version">${versionContent}</span>
-              </a>
-              ${this.renderTooltip(tooltipId, tooltipText)}
-            </li>
-          `;
-        })}
+        ${Object.entries(BROWSERS).map(([id, browser]) => html`
+          <li>${this.renderBrowserChip(id, browser, this.view, messages)}</li>
+        `)}
       </ul>
     `;
   }
 
-  renderTableRow(row, messages) {
+  renderTableRow(row, index, messages) {
     const label = html`<span part="label" class="label">${row.name || row.id}</span>`;
     const icon = BASELINE_ICONS_RAW[row.statusCode] ?? BASELINE_ICONS_RAW.noData;
+    const status = html`
+      ${unsafeSVG(icon)} <span part="status" class="status">${getTableStatus(row, messages)}</span>
+    `;
+    const statusTooltipId = `tooltip-row-${index}-status`;
     return html`
       <tr data-baseline-status=${row.statusCode ?? nothing}>
         <th scope="row">
@@ -222,23 +240,27 @@ class SjrBaseline extends LitElement {
           }
         </th>
         <td>
-          <span part="baseline-badge">
-            ${unsafeSVG(icon)} <span part="status" class="status">${getTableStatus(row, messages)}</span>
-          </span>
+          ${
+            row.link
+              ? html`
+                  <a
+                    part="baseline-badge"
+                    href=${row.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-describedby=${`${statusTooltipId} sr-description`}
+                  >${status}</a>
+                  ${this.renderTooltip(statusTooltipId, messages.linkDetails)}
+                `
+              : html`<span part="baseline-badge">${status}</span>`
+          }
         </td>
         ${Object.entries(BROWSERS).map(([id, browser]) => html`
           <td>
             ${
-              row.feedback
+              row.feedback === 'loading'
                 ? '—'
-                : html`
-                    <span part="browser-chip">
-                      ${unsafeSVG(browser.icon)}
-                      <span part="browser-version">
-                        ${getTableBrowserLabel(row.browserImplementations?.[id], messages.browserSupport)}
-                      </span>
-                    </span>
-                  `
+                : this.renderBrowserChip(id, browser, row, messages, index)
             }
           </td>
         `)}
@@ -267,7 +289,7 @@ class SjrBaseline extends LitElement {
             </tr>
           </thead>
           <tbody>
-            ${this.tableRows.map((row) => this.renderTableRow(row, messages))}
+            ${this.tableRows.map((row, index) => this.renderTableRow(row, index, messages))}
           </tbody>
         </table>
       </div>
@@ -303,7 +325,7 @@ class SjrBaseline extends LitElement {
                     ${badgeContent}
                   </a>
                   ${this.renderTooltip('tooltip-status', messages.linkDetails)}
-                  ${this.createBrowserList()}
+                  ${this.createBrowserList(messages)}
                   <span hidden id="sr-description">${messages.linkNewTab}</span>
                 `
               : html`<span part="baseline-badge">${badgeContent}</span>${fallback}`

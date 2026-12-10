@@ -133,7 +133,7 @@ class SjrBaseline extends HTMLElement {
 
       this.#tableRows[index] = row;
       const $body = this.#content.querySelector('tbody');
-      $body.rows[index].replaceWith(this.#renderTableRow(row));
+      $body.rows[index].replaceWith(this.#renderTableRow(row, index, this.#messages));
       this.#content.querySelector('slot').hidden = !hasTableFallback(this.#tableRows);
     });
   }
@@ -173,46 +173,57 @@ class SjrBaseline extends HTMLElement {
     return $icon;
   }
 
-  #createBrowserList(browserImplementations, link, messages) {
-    const versionType = this.getAttribute('browser-version');
-    const supportMessages = messages.browserSupport;
+  #createBrowserChip(browserId, browser, feature, messages, rowIndex) {
+    const { browserImplementations, link } = feature;
+    const desktop = browserImplementations?.[browserId];
+    const version = getBrowserVersion(desktop);
+    const isTable = rowIndex !== undefined;
+    const label = version || (isTable
+      ? getTableBrowserLabel(desktop, messages.browserSupport)
+      : messages.unknownBrowserVersion);
+    const accessibleName = `${browser.name} · ${label}`;
+    const $chip = document.createElement(link ? 'a' : 'span');
+    $chip.setAttribute('part', 'browser-chip');
 
+    const $version = document.createElement('span');
+    $version.setAttribute('part', 'browser-version');
+    if (!version) {
+      $version.append(this.#createSvgIcon(UNKNOWN_VERSION_ICON_RAW));
+    } else if (!isTable && this.getAttribute('browser-version') === 'icon') {
+      $version.append(this.#createSvgIcon(CHECK_VERSION_ICON_RAW));
+    } else {
+      $version.textContent = version;
+    }
+
+    $chip.append(this.#createSvgIcon(browser.icon), $version);
+    if (!link) {
+      const $description = document.createElement('span');
+      $description.className = 'sr-only';
+      $description.textContent = accessibleName;
+      $chip.append($description);
+      return [$chip];
+    }
+
+    this.#configureFeatureLink($chip, link);
+    $chip.setAttribute('aria-label', accessibleName);
+    const tooltipId = isTable ? `tooltip-row-${rowIndex}-${browserId}` : `tooltip-${browserId}`;
+    const $tooltip = createCardTooltip(
+      $chip,
+      tooltipId,
+      getBrowserTooltipText(browserId, browser, browserImplementations, messages.browserSupport),
+    );
+    return [$chip, $tooltip];
+  }
+
+  #createBrowserList(messages) {
     const $browserList = document.createElement('ul');
     $browserList.setAttribute('role', 'list');
     $browserList.setAttribute('part', 'browser-list');
     $browserList.setAttribute('aria-label', messages.browserVersions);
 
     for (const [browserId, browser] of Object.entries(BROWSERS)) {
-      const desktop = browserImplementations?.[browserId];
-      const version = getBrowserVersion(desktop);
-      const $browserChip = document.createElement('a');
-      $browserChip.setAttribute('part', 'browser-chip');
-      $browserChip.setAttribute(
-        'aria-label',
-        `${browser.name} · ${version || messages.unknownBrowserVersion}`,
-      );
-      this.#configureFeatureLink($browserChip, link);
-
-      const $browserVersion = document.createElement('span');
-      $browserVersion.setAttribute('part', 'browser-version');
-
-      if (version && versionType === 'icon') {
-        $browserVersion.append(this.#createSvgIcon(CHECK_VERSION_ICON_RAW));
-      } else if (!version) {
-        $browserVersion.append(this.#createSvgIcon(UNKNOWN_VERSION_ICON_RAW));
-      } else {
-        $browserVersion.textContent = version;
-      }
-
       const $browserItem = document.createElement('li');
-      $browserChip.append(this.#createSvgIcon(browser.icon), $browserVersion);
-
-      const $tooltip = createCardTooltip(
-        $browserChip,
-        `tooltip-${browserId}`,
-        getBrowserTooltipText(browserId, browser, browserImplementations, supportMessages),
-      );
-      $browserItem.append($browserChip, $tooltip);
+      $browserItem.append(...this.#createBrowserChip(browserId, browser, this.#view, messages));
       $browserList.append($browserItem);
     }
 
@@ -240,7 +251,7 @@ class SjrBaseline extends HTMLElement {
     return feedback === 'error' || feedback === 'unknown' ? [document.createElement('slot')] : [];
   }
 
-  #renderTableRow(row, messages = this.#messages) {
+  #renderTableRow(row, index, messages) {
     const $row = document.createElement('tr');
     if (row.statusCode) $row.dataset.baselineStatus = row.statusCode;
 
@@ -257,31 +268,29 @@ class SjrBaseline extends HTMLElement {
     }
 
     $row.append($feature);
-    const $baselineBadge = document.createElement('span');
+    const $baselineBadge = document.createElement(row.link ? 'a' : 'span');
     $baselineBadge.setAttribute('part', 'baseline-badge');
     $baselineBadge.append(
       this.#createSvgIcon(BASELINE_ICONS_RAW[row.statusCode] ?? BASELINE_ICONS_RAW.noData),
       this.#createStatus(getTableStatus(row, messages)),
     );
-    $row.insertCell().append($baselineBadge);
+    const $baselineCell = $row.insertCell();
+    $baselineCell.append($baselineBadge);
+    if (row.link) {
+      this.#configureFeatureLink($baselineBadge, row.link);
+      $baselineCell.append(
+        createCardTooltip($baselineBadge, `tooltip-row-${index}-status`, messages.linkDetails),
+      );
+    }
 
     for (const [id, browser] of Object.entries(BROWSERS)) {
       const $cell = $row.insertCell();
-      if (row.feedback) {
+      if (row.feedback === 'loading') {
         $cell.textContent = '—';
         continue;
       }
 
-      const $chip = document.createElement('span');
-      $chip.setAttribute('part', 'browser-chip');
-      const $version = document.createElement('span');
-      $version.setAttribute('part', 'browser-version');
-      $version.textContent = getTableBrowserLabel(
-        row.browserImplementations?.[id],
-        messages.browserSupport,
-      );
-      $chip.append(this.#createSvgIcon(browser.icon), $version);
-      $cell.append($chip);
+      $cell.append(...this.#createBrowserChip(id, browser, row, messages, index));
     }
 
     return $row;
@@ -317,7 +326,9 @@ class SjrBaseline extends HTMLElement {
       $head.append($heading);
     }
 
-    $table.createTBody().append(...this.#tableRows.map((row) => this.#renderTableRow(row, messages)));
+    $table.createTBody().append(
+      ...this.#tableRows.map((row, index) => this.#renderTableRow(row, index, messages)),
+    );
     $container.append($table);
     const $fallback = document.createElement('slot');
     $fallback.hidden = !hasTableFallback(this.#tableRows);
@@ -329,7 +340,7 @@ class SjrBaseline extends HTMLElement {
   }
 
   #renderCard(statusText, messages) {
-    const { name, link, statusCode, baselineAge, browserImplementations } = this.#view;
+    const { name, link, statusCode, baselineAge } = this.#view;
     const $article = document.createElement('article');
     $article.setAttribute('part', 'container');
     $article.className = 'full-card';
@@ -355,7 +366,7 @@ class SjrBaseline extends HTMLElement {
       this.#configureFeatureLink($baselineBadge, link);
       $details.append(
         createCardTooltip($baselineBadge, 'tooltip-status', messages.linkDetails),
-        this.#createBrowserList(browserImplementations, link, messages),
+        this.#createBrowserList(messages),
         this.#createLinkDescription(messages.linkNewTab),
       );
     }
