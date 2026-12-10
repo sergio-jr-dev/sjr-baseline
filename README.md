@@ -39,6 +39,10 @@ pnpm --filter sjr-baseline-docs dev
 
 Open the URL printed by Astro. English is at `/` and Spanish is at `/es/`. The demo uses the component from the workspace. [Contribution guide](./CONTRIBUTING.md) · [Release guide](./RELEASE.md)
 
+## Testing
+
+Automated unit and browser tests for the native JavaScript and Lit implementations are planned for 0.3.0. [Roadmap](./ROADMAP.md#030)
+
 ## Credits and license
 
 The component was built for BaselineLab and inspired by WebDX’s `baseline-status`. [BaselineLab](https://baselinelab.dev) · [WebDX baseline-status](https://github.com/web-platform-dx/baseline-status) · [WebStatus.dev](https://webstatus.dev/)
