@@ -78,16 +78,16 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
   </div>
   <div>
     <dt>`--sjr-baseline-background-hover`</dt>
-    <dd>Fondo de `inline` y de los enlaces dentro de `card` al pasar el puntero.</dd>
+    <dd>Fondo de `inline` y de las insignias e indicadores con enlace en `card` y `table` al pasar el puntero.</dd>
     <dd>
       <strong>Por defecto</strong> En `inline`, el fondo personalizado o `#d2d6dc` en claro y
-      `#293445` en oscuro. En `card`, el fondo del indicador se mezcla con un 16 % del color de
-      estado.
+      `#293445` en oscuro. En `card` y `table`, el fondo del indicador se mezcla con un 16 % del
+      color de estado.
     </dd>
   </div>
   <div>
     <dt>`--sjr-baseline-focus-color`</dt>
-    <dd>Borde de foco de los enlaces de `inline` y `card`.</dd>
+    <dd>Borde de foco de los enlaces de `inline`, `card` y `table`, y de la zona desplazable de la tabla.</dd>
     <dd>
       <strong>Por defecto</strong> `#2155a7` en claro y `#9ab8ff` en oscuro
     </dd>
@@ -149,7 +149,7 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
   <div>
     <dt>`--sjr-baseline-badge-radius`</dt>
     <dd>
-      Radio del contenedor en `inline` y `badge`, y de los indicadores de `card` cuando se omite
+      Radio del contenedor en `inline` y `badge`, y de los indicadores de `card` y `table` cuando se omite
       `--sjr-baseline-card-chip-radius`.
     </dd>
     <dd>
@@ -163,10 +163,10 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
 <dl class="styling-reference">
   <div>
     <dt>`--sjr-baseline-label-font-weight`</dt>
-    <dd>Peso del nombre en `inline` y `card`.</dd>
+    <dd>Peso del nombre en `inline`, `card` y `table`.</dd>
     <dd>
-      <strong>Por defecto</strong> `--sjr-baseline-font-weight` o `650` en `inline` y `750` en
-      `card`
+      <strong>Por defecto</strong> `--sjr-baseline-font-weight` o `650` en `inline` y `table`, y
+      `750` en `card`
     </dd>
   </div>
   <div>
@@ -187,10 +187,10 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
     <dt>`--sjr-baseline-status-font-size`</dt>
     <dd>
       Tamaño del texto de estado en `inline` cuando es un enlace, y de la insignia y los indicadores
-      de navegador en `card`.
+      de navegador en `card` y `table`.
     </dd>
     <dd>
-      <strong>Por defecto</strong> `0.875em` en `inline` y `0.875rem` en `card`
+      <strong>Por defecto</strong> `0.875em` en `inline` y `0.875rem` en `card` y `table`
     </dd>
   </div>
   <div>
@@ -235,9 +235,9 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
   </div>
   <div>
     <dt>`--sjr-baseline-badge-icon-size`</dt>
-    <dd>Ancho del icono de estado</dd>
+    <dd>Ancho del icono de estado en `badge` y `table`</dd>
     <dd>
-      <strong>Por defecto</strong> `1.2rem`
+      <strong>Por defecto</strong> `1.2rem` en `badge` y `1.25rem` en `table`
     </dd>
   </div>
 </dl>
@@ -362,6 +362,10 @@ Estas propiedades ajustan los acentos CSS, como el punto, las sombras y las mezc
   </div>
 </dl>
 
+### Variante `table`
+
+La tabla hereda el esquema de color y usa los colores de estado compartidos para tintar las filas. Usa `--sjr-baseline-background` para cambiar el fondo base o `--sjr-baseline-radius` para las esquinas de la zona desplazable. Las insignias y los indicadores comparten los estilos de la tarjeta, incluidos `--sjr-baseline-card-chip-background`, `--sjr-baseline-card-chip-radius` y las propiedades del mensaje emergente. El tamaño de letra inicial es de `0.875rem` y el interlineado es de `1.35`.
+
 ## Partes de Shadow DOM
 
 Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo añade un borde a los indicadores de navegador de `card`.
@@ -371,7 +375,7 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
 <dl class="styling-reference">
   <div>
     <dt>`container`</dt>
-    <dd>Contenedor principal</dd>
+    <dd>Contenedor principal, incluida la zona desplazable en `table`</dd>
     <dd>
       <strong>Variantes</strong> Todas
     </dd>
@@ -380,7 +384,7 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
     <dt>`label`</dt>
     <dd>Nombre de la funcionalidad</dd>
     <dd>
-      <strong>Variantes</strong> `inline`, `card`
+      <strong>Variantes</strong> `inline`, `card`, `table`
     </dd>
   </div>
   <div>
@@ -392,7 +396,7 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
   </div>
   <div>
     <dt>`indicator`</dt>
-    <dd>Punto en `inline`, icono en `badge`, e icono del encabezado y punto en `card`</dd>
+    <dd>Punto en `inline`, icono en `badge` y `table`, e icono del encabezado y punto en `card`</dd>
     <dd>
       <strong>Variantes</strong> Todas
     </dd>
@@ -401,7 +405,7 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
     <dt>`baseline-badge`</dt>
     <dd>Insignia con el estado Baseline</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
   <div>
@@ -413,23 +417,23 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
   </div>
   <div>
     <dt>`browser-chip`</dt>
-    <dd>Enlace de cada navegador</dd>
+    <dd>Indicador de cada navegador, con enlace a WebStatus cuando se ha cargado la ficha</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`browser-icon`</dt>
     <dd>Logotipo del navegador</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`browser-version`</dt>
-    <dd>Contenedor del número o icono de versión</dd>
+    <dd>Contenedor del número de versión, del icono o del texto de compatibilidad</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
   <div>
@@ -443,18 +447,18 @@ Usa `::part()` para aplicar estilos a un elemento interno expuesto. Este ejemplo
     <dt>`unknown-icon`</dt>
     <dd>Icono que aparece cuando falta el número de versión</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`tooltip`</dt>
     <dd>Mensaje emergente del estado o de la compatibilidad por navegador</dd>
     <dd>
-      <strong>Variantes</strong> `card`
+      <strong>Variantes</strong> `card`, `table`
     </dd>
   </div>
 </dl>
 
-La lista y los indicadores de navegador aparecen cuando WebStatus devuelve la ficha de la funcionalidad. El estilo de `tooltip` se aplica al mensaje emergente en navegadores con soporte para Popover API y CSS Anchor Positioning.
+La lista de navegadores aparece en `card` cuando WebStatus devuelve la ficha de la funcionalidad. En `table`, las filas que no se cargan muestran iconos de datos ausentes. El estilo de `tooltip` se aplica al mensaje emergente en navegadores con soporte para Popover API y CSS Anchor Positioning.
 
 [Atributos del componente](/es/reference/attributes/) · [Demo](/es/started/live-demo/)

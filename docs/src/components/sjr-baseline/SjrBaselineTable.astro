@@ -1,0 +1,11 @@
+---
+const { featureIds } = Astro.props;
+---
+
+<sjr-baseline variant="table" feature-ids={featureIds}>
+  <slot />
+</sjr-baseline>
+
+<script>
+  import "sjr-baseline";
+</script>

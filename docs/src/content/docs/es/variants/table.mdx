@@ -1,0 +1,29 @@
+---
+title: Tabla
+description: Compara el estado Baseline y las versiones de navegador de varias funcionalidades web.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineTable from '@components/sjr-baseline/SjrBaselineTable.astro';
+
+export const featureIds = 'cascade-layers scope supports-at-rule @when';
+
+Usa la variante `table` para comparar varias funcionalidades de Web Features en una sola tabla. Escribe sus identificadores en `feature-ids` separados por espacios. Cada fila usa el nombre y los datos de compatibilidad que devuelve WebStatus para ese identificador.
+
+## Ejemplo
+
+<SjrBaselineTable featureIds={featureIds} />
+
+<Code code={`<sjr-baseline variant="table" feature-ids="${featureIds}"></sjr-baseline>`} lang="html" wrap />
+
+La última fila muestra «Funcionalidad desconocida» porque la consulta de `@when` devuelve un 404 en WebStatus.
+
+Cada fila muestra el estado Baseline y el año cuando está disponible, seguidos de la información de versiones de escritorio de Chrome, Edge, Firefox y Safari. Si una funcionalidad no se puede cargar, su fila muestra el error mientras las demás siguen cargando.
+
+Si falta la versión, el indicador del navegador muestra un icono y conserva el motivo para los lectores de pantalla. Pasa el puntero o enfoca un indicador con enlace para consultar el detalle de escritorio y, cuando está disponible, el de móvil. El mensaje de la insignia Baseline identifica el enlace a WebStatus. Pulsa Escape para cerrar el mensaje. Los navegadores sin soporte de Popover API o CSS Anchor Positioning muestran el mensaje nativo de `title`.
+
+En pantallas estrechas, desplaza la tabla horizontalmente para ver todos los navegadores. También puedes enfocar la zona de la tabla con Tab y desplazarla con las flechas del teclado.
+
+<LinkCard title="Atributos del componente" href="/es/reference/attributes/#feature-ids" />
+
+<LinkCard title="Personalización con CSS" href="/es/reference/styling/#variante-table" />

@@ -23,7 +23,7 @@ export const attributesExample = `<sjr-baseline
 
 **Type:** `string`<br />
 **Default:** No value<br />
-**Available in:** All variants<br />
+**Available in:** `inline`, `badge`, and `card`<br />
 **Required:** To look up the Baseline status
 
 Selects the feature to look up. Use the ID at the end of the feature's URL on WebStatus. The ID for CSS borders is `borders`. [Borders on WebStatus](https://webstatus.dev/features/borders)
@@ -33,9 +33,18 @@ Selects the feature to look up. Use the ID at the end of the feature's URL on We
 
 For request failures or unknown features, you can provide [fallback content inside the element](/started/quick-start/#fallback-content).
 
+## `feature-ids`
+
+**Type:** Space-separated `string`<br />
+**Default:** No value<br />
+**Available in:** [`table`](/variants/table/)<br />
+**Required:** To look up the features in the table
+
+Use the feature IDs from WebStatus, separated by whitespace. The table shows one row per distinct ID in the order of its first appearance. If you omit the list or leave it empty, the component displays “Specify one or more features”.
+
 ## `variant`
 
-**Type:** `"inline" | "badge" | "card"`<br />
+**Type:** `"inline" | "badge" | "card" | "table"`<br />
 **Default:** `"inline"`<br />
 **Available in:** All variants
 
@@ -44,6 +53,7 @@ Choose how to display the Baseline status.
 - [`inline`](/variants/inline/) shows the feature name and status within a line of text.
 - [`badge`](/variants/badge/) shows the status as a compact badge.
 - [`card`](/variants/card/) adds browser support details.
+- [`table`](/variants/table/) compares the Baseline status and desktop browser versions of several features.
 
 Any other value displays the `inline` variant.
 

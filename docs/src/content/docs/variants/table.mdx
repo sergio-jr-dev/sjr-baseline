@@ -1,0 +1,29 @@
+---
+title: Table
+description: Compare Baseline status and browser versions for several web features.
+---
+
+import { Code, LinkCard } from '@astrojs/starlight/components';
+import SjrBaselineTable from '@components/sjr-baseline/SjrBaselineTable.astro';
+
+export const featureIds = 'cascade-layers scope supports-at-rule @when';
+
+Use the `table` variant to compare several Web Features in one table. Enter their IDs in `feature-ids`, separated by spaces. Each row uses the name and compatibility data that WebStatus returns for that ID.
+
+## Example
+
+<SjrBaselineTable featureIds={featureIds} />
+
+<Code code={`<sjr-baseline variant="table" feature-ids="${featureIds}"></sjr-baseline>`} lang="html" wrap />
+
+The last row shows “Unknown feature” because the lookup for `@when` returns a 404 from WebStatus.
+
+Each row shows the Baseline status and the year when available, followed by desktop version information for Chrome, Edge, Firefox, and Safari. If one feature fails to load, its row shows the error while the other features continue loading.
+
+When a version is missing, the browser chip shows an icon and keeps the reason available to screen readers. Hover or focus a linked browser chip to see desktop and, where available, mobile support details. The Baseline badge tooltip identifies the link to WebStatus. Press Escape to close an open tooltip. Browsers without Popover API or CSS Anchor Positioning support use the native title tooltip.
+
+On a narrow screen, scroll the table horizontally to see all browser columns. You can also focus the table area with Tab and scroll with the arrow keys.
+
+<LinkCard title="Component attributes" href="/reference/attributes/#feature-ids" />
+
+<LinkCard title="Customize with CSS" href="/reference/styling/#the-table-variant" />

@@ -44,6 +44,7 @@ import 'sjr-baseline/lit';
 
 - Look up a feature on [WebStatus.dev](https://webstatus.dev/) and use the ID at the end of its URL as `feature-id`.
 - Use `inline` (the default) for text, `badge` for a compact status, or `card` to show browser support.
+- To compare several features, use `variant="table"` and separate their IDs with spaces in `feature-ids`.
 - Set `theme="light"` or `theme="dark"` to choose a color scheme for the element. Omit `theme` to inherit the page's color scheme.
 - Set `lang="en"` or `lang="es"` to override the document's language.
 

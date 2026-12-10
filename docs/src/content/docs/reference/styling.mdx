@@ -78,16 +78,16 @@ These properties control CSS accents such as the dot, shadows, and blended backg
   </div>
   <div>
     <dt>`--sjr-baseline-background-hover`</dt>
-    <dd>Hover background of `inline` and links inside `card`.</dd>
+    <dd>Hover background of `inline` and the linked badges and chips in `card` and `table`.</dd>
     <dd>
       <strong>Default</strong> In `inline`, the custom background or `#d2d6dc` in light mode and
-      `#293445` in dark mode. In `card`, the chip background is blended with 16% of the status
-      color.
+      `#293445` in dark mode. In `card` and `table`, the chip background is blended with 16% of the
+      status color.
     </dd>
   </div>
   <div>
     <dt>`--sjr-baseline-focus-color`</dt>
-    <dd>Focus outline of links in `inline` and `card`.</dd>
+    <dd>Focus outline for links in `inline`, `card`, and `table`, and for the table's scroll area.</dd>
     <dd>
       <strong>Default</strong> `#2155a7` in light mode and `#9ab8ff` in dark mode
     </dd>
@@ -148,7 +148,7 @@ These properties control CSS accents such as the dot, shadows, and blended backg
   <div>
     <dt>`--sjr-baseline-badge-radius`</dt>
     <dd>
-      Container radius in `inline` and `badge`, and chip radius in `card` when
+      Container radius in `inline` and `badge`, and chip radius in `card` and `table` when
       `--sjr-baseline-card-chip-radius` is omitted.
     </dd>
     <dd>
@@ -162,9 +162,10 @@ These properties control CSS accents such as the dot, shadows, and blended backg
 <dl class="styling-reference">
   <div>
     <dt>`--sjr-baseline-label-font-weight`</dt>
-    <dd>Feature name weight in `inline` and `card`.</dd>
+    <dd>Feature name weight in `inline`, `card`, and `table`.</dd>
     <dd>
-      <strong>Default</strong> `--sjr-baseline-font-weight` or `650` in `inline` and `750` in `card`
+      <strong>Default</strong> `--sjr-baseline-font-weight` or `650` in `inline` and `table`, and
+      `750` in `card`
     </dd>
   </div>
   <div>
@@ -185,10 +186,10 @@ These properties control CSS accents such as the dot, shadows, and blended backg
     <dt>`--sjr-baseline-status-font-size`</dt>
     <dd>
       Status text size in `inline` when it is a link, and text size in the status badge and browser
-      chips in `card`.
+      chips in `card` and `table`.
     </dd>
     <dd>
-      <strong>Default</strong> `0.875em` in `inline` and `0.875rem` in `card`
+      <strong>Default</strong> `0.875em` in `inline` and `0.875rem` in `card` and `table`
     </dd>
   </div>
   <div>
@@ -233,9 +234,9 @@ These properties control CSS accents such as the dot, shadows, and blended backg
   </div>
   <div>
     <dt>`--sjr-baseline-badge-icon-size`</dt>
-    <dd>Status icon width</dd>
+    <dd>Status icon width in `badge` and `table`</dd>
     <dd>
-      <strong>Default</strong> `1.2rem`
+      <strong>Default</strong> `1.2rem` in `badge` and `1.25rem` in `table`
     </dd>
   </div>
 </dl>
@@ -359,6 +360,10 @@ These properties control CSS accents such as the dot, shadows, and blended backg
   </div>
 </dl>
 
+### The `table` variant
+
+The table inherits the color scheme and uses the shared status colors to tint its rows. Set `--sjr-baseline-background` to change the base surface or `--sjr-baseline-radius` for the scroll area's corners. The badges and browser chips share the card's styles, including `--sjr-baseline-card-chip-background`, `--sjr-baseline-card-chip-radius`, and the tooltip properties above. The default table font size is `0.875rem` and its line height is `1.35`.
+
 ## Shadow DOM parts
 
 Use `::part()` to style an exposed internal element. This example adds a border to browser chips in `card`.
@@ -368,7 +373,7 @@ Use `::part()` to style an exposed internal element. This example adds a border 
 <dl class="styling-reference">
   <div>
     <dt>`container`</dt>
-    <dd>Main container</dd>
+    <dd>Main container, including the scroll area in `table`</dd>
     <dd>
       <strong>Variants</strong> All
     </dd>
@@ -377,7 +382,7 @@ Use `::part()` to style an exposed internal element. This example adds a border 
     <dt>`label`</dt>
     <dd>Feature name</dd>
     <dd>
-      <strong>Variants</strong> `inline`, `card`
+      <strong>Variants</strong> `inline`, `card`, `table`
     </dd>
   </div>
   <div>
@@ -389,7 +394,7 @@ Use `::part()` to style an exposed internal element. This example adds a border 
   </div>
   <div>
     <dt>`indicator`</dt>
-    <dd>Dot in `inline`, icon in `badge`, and header icon and dot in `card`</dd>
+    <dd>Dot in `inline`, icon in `badge` and `table`, and header icon and dot in `card`</dd>
     <dd>
       <strong>Variants</strong> All
     </dd>
@@ -398,7 +403,7 @@ Use `::part()` to style an exposed internal element. This example adds a border 
     <dt>`baseline-badge`</dt>
     <dd>Badge containing the Baseline status</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
   <div>
@@ -410,23 +415,23 @@ Use `::part()` to style an exposed internal element. This example adds a border 
   </div>
   <div>
     <dt>`browser-chip`</dt>
-    <dd>Link for each browser</dd>
+    <dd>Indicator for each browser, with a WebStatus link when the feature has loaded</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`browser-icon`</dt>
     <dd>Browser logo</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`browser-version`</dt>
-    <dd>Container for the version number or icon</dd>
+    <dd>Container for the version number, icon, or support text</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
   <div>
@@ -440,18 +445,18 @@ Use `::part()` to style an exposed internal element. This example adds a border 
     <dt>`unknown-icon`</dt>
     <dd>Icon shown when the version number is missing</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
   <div>
     <dt>`tooltip`</dt>
     <dd>Tooltip for the status or browser support details</dd>
     <dd>
-      <strong>Variants</strong> `card`
+      <strong>Variants</strong> `card`, `table`
     </dd>
   </div>
 </dl>
 
-The browser list and chips appear when WebStatus returns the feature entry. The `tooltip` styles apply to the popover in browsers with support for the Popover API and CSS Anchor Positioning.
+The browser list appears in `card` when WebStatus returns the feature entry. In `table`, rows that fail to load show missing-data icons. The `tooltip` styles apply to the popover in browsers with support for the Popover API and CSS Anchor Positioning.
 
 [Component attributes](/reference/attributes/) · [Live demo](/started/live-demo/)

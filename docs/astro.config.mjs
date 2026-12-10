@@ -83,6 +83,7 @@ export default defineConfig({
             { label: 'inline', slug: 'variants/inline' },
             { label: 'badge', slug: 'variants/badge' },
             { label: 'card', slug: 'variants/card' },
+            { label: 'table', slug: 'variants/table' },
           ],
         },
         {

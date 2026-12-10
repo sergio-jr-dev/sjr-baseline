@@ -23,7 +23,7 @@ export const attributesExample = `<sjr-baseline
 
 **Tipo:** `string`<br />
 **Por defecto:** Sin valor<br />
-**Disponible en:** Todas las variantes<br />
+**Disponible en:** `inline`, `badge` y `card`<br />
 **Obligatorio:** Para consultar el estado Baseline
 
 Indica qué funcionalidad se consulta. Usa el identificador que aparece al final de la URL de su ficha en WebStatus. Para los bordes en CSS, el identificador es `borders`. [Ficha de Borders en WebStatus](https://webstatus.dev/features/borders)
@@ -33,9 +33,18 @@ Indica qué funcionalidad se consulta. Usa el identificador que aparece al final
 
 Si falla la petición o la funcionalidad es desconocida, puedes añadir [contenido alternativo dentro de la etiqueta](/es/started/quick-start/#contenido-alternativo).
 
+## `feature-ids`
+
+**Tipo:** `string` con identificadores separados por espacios<br />
+**Por defecto:** Sin valor<br />
+**Disponible en:** [`table`](/es/variants/table/)<br />
+**Obligatorio:** Para consultar las funcionalidades de la tabla
+
+Usa los identificadores de WebStatus separados por espacios en blanco. La tabla muestra una fila por identificador distinto en el orden en que aparece por primera vez. Si omites la lista o la dejas vacía, el componente muestra «Indica una o más funcionalidades».
+
 ## `variant`
 
-**Tipo:** `"inline" | "badge" | "card"`<br />
+**Tipo:** `"inline" | "badge" | "card" | "table"`<br />
 **Por defecto:** `"inline"`<br />
 **Disponible en:** Todas las variantes
 
@@ -44,6 +53,7 @@ Elige cómo presentar el estado Baseline.
 - [`inline`](/es/variants/inline/) muestra el nombre de la funcionalidad y su estado dentro del texto.
 - [`badge`](/es/variants/badge/) muestra el estado como una insignia compacta.
 - [`card`](/es/variants/card/) añade el detalle de compatibilidad por navegador.
+- [`table`](/es/variants/table/) compara el estado Baseline y las versiones de los navegadores de escritorio de varias funcionalidades.
 
 Un valor distinto de estas opciones activa `inline`.
 
